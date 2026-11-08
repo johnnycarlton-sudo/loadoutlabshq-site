@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About Loadout Labs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Loadout Labs builds focused software for the calls that matter, founded by a delivery leader with experience across education, healthcare, defense, hosting, gaming and retail.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="icon" type="image/svg+xml" href="assets/labs-favicon.svg">
+<!-- About page only: the industry pills sit under the founder text, with a short note below them. -->
+<style>
+  .about-industries { max-width: 46rem; margin: 8px auto 0; }
+  /* The three "How we build" cards: heading and text centred in each box. */
+  .about-cards .feature { text-align: center; justify-items: center; }
+  .about-note { max-width: 39rem; margin: 4px auto 0; text-align: center; font-size: var(--step--1); color: var(--ink-soft); }
+</style>
+</head>
+<body class="hero-shapes">
+<!-- Glass logo definitions, drawn by the <use> elements below. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6ff" stop-opacity=".62"/><stop offset="1" stop-color="#6d8dff" stop-opacity=".26"/></linearGradient><linearGradient id="gClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".16"/></linearGradient><linearGradient id="gCoralSolid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb09d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="llBarDark" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="120">
+      <stop offset="0" stop-color="#ffb3a1" stop-opacity=".98"/><stop offset=".2125" stop-color="#ff6b4a" stop-opacity=".88"/>
+      <stop offset=".2125" stop-color="#c9d6ff" stop-opacity=".62"/><stop offset="1" stop-color="#6d8dff" stop-opacity=".26"/>
+    </linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="softglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="lift" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3" result="s"/><feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="s" operator="in" result="sc"/><feMerge><feMergeNode in="sc"/><feMergeNode in="SourceGraphic"/></feMerge></filter><path id="labsL" d="M12 8h14a4 4 0 0 1 4 4v90h90a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><symbol id="labsDark" viewBox="0 0 132 132">
+      <use href="#labsL" fill="url(#gCoralSolid)" opacity=".9" filter="url(#softglow)"/>
+      <g filter="url(#lift)" stroke="#ffffff" stroke-opacity=".7" stroke-width="1">
+        <rect x="40" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="80" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="40" y="22" width="34" height="34" rx="5" fill="url(#gClear)"/>
+      </g>
+      <g fill="url(#hi)"><rect x="40" y="62" width="34" height="34" rx="5"/><rect x="80" y="62" width="34" height="34" rx="5"/><rect x="40" y="22" width="34" height="34" rx="5"/></g>
+      <rect x="80" y="22" width="34" height="34" rx="5" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3" stroke-dasharray="7 6" filter="url(#softglow)"/>
+    </symbol><symbol id="llDark" viewBox="0 0 132 132">
+      <rect x="72" y="20" width="22" height="21" rx="5" fill="#ff6b4a" opacity=".55" filter="url(#glow)"/>
+      <g filter="url(#lift)" stroke="#e8eeff" stroke-opacity=".75" stroke-width="1">
+        <rect x="12" y="66" width="22" height="54" rx="5" fill="url(#gBlue)"/>
+        <rect x="42" y="48" width="22" height="72" rx="5" fill="url(#gBlue)"/>
+        <rect x="72" y="20" width="22" height="100" rx="5" fill="url(#llBarDark)"/>
+        <rect x="102" y="58" width="22" height="62" rx="5" fill="url(#gBlue)"/>
+      </g>
+      <g fill="url(#hi)"><rect x="12" y="66" width="22" height="54" rx="5"/><rect x="42" y="48" width="22" height="72" rx="5"/><rect x="72" y="42.5" width="22" height="77.5" rx="5"/><rect x="102" y="58" width="22" height="62" rx="5"/></g>
+      <rect x="2" y="40" width="128" height="2.5" rx="1.25" fill="#ffffff" filter="url(#glow)"/>
+    </symbol></defs></svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Loadout Labs home"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#labsDark"/></svg><span class="wordmark"><b>loadout</b><span class="light">labs</span><sup class="tm">&trade;</sup></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="loadline/index.html">Loadline</a>
+      <a href="readyline/index.html">Readyline</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>About Loadout Labs</h1>
+      <p class="lede">Focused software for the calls that matter.</p>
+      <div class="waterline" data-label="Loadout Labs LLC"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="why">
+    <div class="wrap">
+      <h2 id="why">Why we exist</h2>
+      <p>Every team faces decisions that are hard to make and harder to explain: what to take on, what can wait, and whether the work is really ready. Loadout Labs builds small, focused apps that bring the evidence for those decisions together where the work already happens, so teams can make the call, explain it and see it through to real results.</p>
+      <p>Loadout Labs LLC is a US company, founded in 2026. We go wherever teams face hard calls. We are starting on the Atlassian Marketplace with Loadline, our first product, and Readyline, coming soon. We will build for other platforms and industries as we grow.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="founder">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Who's behind it</p>
+        <h2 id="founder">Founded by a delivery leader</h2>
+        <p>Loadout Labs was founded by someone whose career has focused on the meaningful delivery of customer products: getting the right work to the people who need it, across industries with very different pressures, rules and stakes.</p>
+      </div>
+      <!-- Where the founder gained experience. NOT markets Loadout Labs has
+           built products for; keep the caption below if this list changes. -->
+      <div class="trust about-industries" role="list" aria-label="Industries where the founder gained delivery experience">
+        <span role="listitem">K-12 education</span>
+        <span role="listitem">Higher education</span>
+        <span role="listitem">Healthcare: pharmaceuticals, non-profit and insurance</span>
+        <span role="listitem">Defense subcontracting</span>
+        <span role="listitem">Cloud and on-premises hosting</span>
+        <span role="listitem">Casino gaming</span>
+        <span role="listitem">Retail</span>
+      </div>
+      <p class="about-note">Industries where the founder gained delivery experience. They are not a list of Loadout Labs products, markets or customers.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <div class="wrap">
+      <div class="section-head"><p class="label">How we build</p><h2 id="how">Small apps, done properly</h2></div>
+      <div class="features about-cards">
+        <div class="feature">
+          <h3>Focused</h3>
+          <p>Each app does one job well and works inside the tools your teams already use, instead of adding another one.</p>
+        </div>
+        <div class="feature">
+          <h3>Shows its reasons</h3>
+          <p>Every result comes with the evidence behind it, so a decision can be explained, questioned and defended.</p>
+        </div>
+        <div class="feature">
+          <h3>Clear about your data</h3>
+          <p>Every product has its own security page that says what it stores, where it keeps it and who can see it, before you install. <a href="loadline/security.html">Loadline security</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact">
+    <div class="wrap">
+      <h2 id="contact">Get in touch</h2>
+      <p>For help with a product, email <a href="mailto:support@loadoutlabshq.com">support@loadoutlabshq.com</a> or see <a href="loadline/support.html">Loadline Support</a> or <a href="readyline/support.html">Readyline Support</a>. To report a security issue, email <a href="mailto:security@loadoutlabshq.com">security@loadoutlabshq.com</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Loadout Labs LLC</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="loadline/index.html">Loadline</a>
+      <a href="readyline/index.html">Readyline</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

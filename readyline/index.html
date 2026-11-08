@@ -55,8 +55,7 @@
       <a href="../loadline/index.html">Loadline</a>
       <a href="index.html" aria-current="page">Readyline</a>
       <a href="support.html">Support</a>
-      <!-- Security comes back when Readyline has its own security page;
-           Loadline's describes Loadline, not Readyline. -->
+      <a href="../about.html">About</a>
     </nav>
   </div>
 </header>
@@ -77,15 +76,19 @@
     </div>
   </div>
 
-  <!-- SCREENSHOT SPOT: when the owner approves Readyline web-page screenshots
-       (from C:/Dev/readyline/docs/marketplace/screenshots/), replace this notice
-       with a <div class="frame"> image, as on loadline/index.html. -->
   <div class="wrap float">
-    <div class="notice" role="note">
-      <p class="label">In development</p>
-      <p>Readyline isn't available yet. This page describes what we're building; details may change before it launches.</p>
-    </div>
+    <a class="frame shot-link" href="../assets/screens/readyline-backlog.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/readyline-backlog.png" width="1840" height="900"
+      alt="Readyline backlog in Jira for the Storefront team: 6 of 11 items ready for Sprint Planning, each feature and story marked Ready or with its number of gaps."></a>
   </div>
+
+  <section aria-label="In development">
+    <div class="wrap">
+      <div class="notice" role="note">
+        <p class="label">In development</p>
+        <p>Readyline isn't available yet. The screens on this page are from the current build, with example data; details may change before it launches.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="statement" aria-label="Why Readyline">
     <div class="wrap">
@@ -108,6 +111,32 @@
         <li class="gate"><h3>The readiness gate</h3><p>Every item is checked against your team's Definition of Ready. Anything missing is listed, and nothing is pushed while a gap is open, unless a person waives it.</p></li>
       </ol>
       <p class="chain-note">Gaps become open questions; Readyline never invents detail to fill them.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="see">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Early look</p>
+        <h2 id="see">See it in Jira</h2>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <a class="frame shot-link" href="../assets/screens/readyline-readiness-check.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/readyline-readiness-check.png" width="1840" height="900" loading="lazy"
+            alt="A Readyline story, Build the saved cards API, beside its Definition of Ready: 2 gaps, acceptance criteria missing with a box to waive it, and a rule a person must tick."></a>
+          <figcaption><strong>The readiness check.</strong> Each story is checked against the team's Definition of Ready. Here two rules are still missing: acceptance criteria, which a Waiver approver can waive with a reason, and a rule only a person can confirm.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="frame shot-link" href="../assets/screens/readyline-backlog.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/readyline-backlog.png" width="1840" height="900" loading="lazy"
+            alt="Readyline backlog in Jira for the Storefront team: 6 of 11 items ready for Sprint Planning, each feature and story marked Ready or with its number of gaps."></a>
+          <figcaption><strong>The backlog, ready or not.</strong> Every feature and story shows whether it is ready or how many gaps it has, and the banner counts what is ready for Sprint Planning.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="frame shot-link" href="../assets/screens/readyline-ready-at-planning.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/readyline-ready-at-planning.png" width="1840" height="900" loading="lazy"
+            alt="Readyline Ready at planning for the Readyline Go team: the share of work that was ready when each sprint was planned."></a>
+          <figcaption><strong>Ready at planning.</strong> How much work was really ready when each sprint was planned, so the team can see whether readiness is improving.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -151,9 +180,44 @@
       <a href="support.html">Support</a>
       <a href="sla.html">Support SLA</a>
       <a href="../loadline/index.html">Loadline</a>
+      <a href="../about.html">About</a>
     </nav>
   </div>
 </footer>
 
+
+<dialog class="viewer" id="viewer" aria-label="Screenshot">
+  <div class="viewer-bar">
+    <p class="viewer-caption" id="viewer-caption"></p>
+    <button type="button" class="viewer-close" id="viewer-close">Close</button>
+  </div>
+  <img id="viewer-image" alt="">
+</dialog>
+<script>
+(function () {
+  var viewer = document.getElementById('viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return; // fall back to plain links
+  var image = document.getElementById('viewer-image');
+  var caption = document.getElementById('viewer-caption');
+  document.querySelectorAll('.shot-link').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var shot = link.querySelector('img');
+      var figure = link.closest('figure'); // the hero screenshot has no caption
+      var text = figure ? figure.querySelector('figcaption') : null;
+      image.src = link.getAttribute('href');
+      image.alt = shot ? shot.alt : '';
+      caption.textContent = text ? text.textContent : '';
+      viewer.showModal();
+      document.getElementById('viewer-close').focus();
+    });
+  });
+  document.getElementById('viewer-close').addEventListener('click', function () { viewer.close(); });
+  // A click on the dimmed area outside the image closes the viewer.
+  viewer.addEventListener('click', function (event) {
+    if (event.target === viewer) viewer.close();
+  });
+})();
+</script>
 </body>
 </html>
