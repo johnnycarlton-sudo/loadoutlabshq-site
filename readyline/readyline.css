@@ -1,0 +1,29 @@
+/*
+ * Readyline's own accent colour, for every page in /readyline (body.readyline).
+ * The site's components read --signal and friends, so redefining them here
+ * re-colours links, labels and buttons in Readyline emerald, and leaves
+ * styles.css and the Loadline pages unchanged.
+ */
+body.readyline {
+  --p-ready: #0e9f6e;        /* Readyline signature colour */
+  --p-ready-text: #0b7f58;   /* emerald for text on light backgrounds */
+  --p-ready-dark: #5fd3a6;   /* emerald on dark backgrounds */
+  --signal: var(--p-ready-text);
+  --signal-soft: color-mix(in srgb, var(--p-ready) 12%, var(--p-paper));
+  --on-signal: #ffffff;
+  --grad-readyline: linear-gradient(135deg, #ff6b4a 0%, #c2508f 26%, #2a7fb8 52%, #0e9f6e 76%, #0a6a4a 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.readyline {
+    --signal: var(--p-ready-dark);
+    --signal-soft: color-mix(in srgb, var(--p-ready-dark) 16%, var(--p-dark-bg));
+    --on-signal: var(--p-dark-bg);
+  }
+}
+:root[data-theme="dark"] body.readyline {
+  --signal: var(--p-ready-dark);
+  --signal-soft: color-mix(in srgb, var(--p-ready-dark) 16%, var(--p-dark-bg));
+  --on-signal: var(--p-dark-bg);
+}
+body.readyline .page-head { background: var(--grad-readyline); }
+body.readyline .feature .n { background-image: linear-gradient(135deg, #ff6b4a, #0e9f6e); }

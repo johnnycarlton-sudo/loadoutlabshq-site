@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Readyline for Jira</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Readyline, coming soon from Loadout Labs: turn business conversations into a ready-to-build Jira backlog, checked against your team's own Definition of Ready.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../glass.css">
+<link rel="icon" type="image/svg+xml" href="../assets/readyline-favicon.svg">
+<link rel="stylesheet" href="readyline.css">
+<!-- Page-only styles: the chain and the "In development" notice. -->
+<style>
+  /* The chain, from conversation to the readiness gate: numbered cards in
+     order, the last one (the gate) picked out in emerald. */
+  .chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 14px; counter-reset: link; }
+  .chain li { counter-increment: link; border-radius: 16px; padding: 22px 20px; background: var(--muted-chip); display: grid; gap: 6px; align-content: start; position: relative; }
+  .chain li::before { content: "0" counter(link); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--signal); }
+  .chain li p { color: var(--ink-soft); font-size: 0.95rem; }
+  .chain li.gate { background: var(--signal-soft); box-shadow: inset 0 0 0 2px var(--signal); }
+  .chain-note { text-align: center; color: var(--ink-soft); margin-inline: auto; }
+
+  /* "In development" notice where the Loadline page has its screenshot. */
+  .notice { border-radius: 16px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 30px 70px rgba(30, 30, 36, 0.14); display: grid; gap: 6px; justify-items: center; text-align: center; }
+  .notice p { color: var(--ink-soft); }
+</style>
+</head>
+<body class="readyline hero-shapes">
+<!-- Glass logo definitions, drawn by the <use> elements below. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8f3d6" stop-opacity=".6"/><stop offset="1" stop-color="#3fbf8f" stop-opacity=".24"/></linearGradient><linearGradient id="gClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".16"/></linearGradient><linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a1" stop-opacity=".98"/><stop offset="1" stop-color="#ff6b4a" stop-opacity=".82"/></linearGradient><linearGradient id="gCoralSolid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb09d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="softglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="lift" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3" result="s"/><feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="s" operator="in" result="sc"/><feMerge><feMergeNode in="sc"/><feMergeNode in="SourceGraphic"/></feMerge></filter><path id="labsL" d="M12 8h14a4 4 0 0 1 4 4v90h90a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><symbol id="labsDark" viewBox="0 0 132 132">
+      <use href="#labsL" fill="url(#gCoralSolid)" opacity=".9" filter="url(#softglow)"/>
+      <g filter="url(#lift)" stroke="#ffffff" stroke-opacity=".7" stroke-width="1">
+        <rect x="40" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="80" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="40" y="22" width="34" height="34" rx="5" fill="url(#gClear)"/>
+      </g>
+      <g fill="url(#hi)"><rect x="40" y="62" width="34" height="34" rx="5"/><rect x="80" y="62" width="34" height="34" rx="5"/><rect x="40" y="22" width="34" height="34" rx="5"/></g>
+      <rect x="80" y="22" width="34" height="34" rx="5" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3" stroke-dasharray="7 6" filter="url(#softglow)"/>
+    </symbol><symbol id="rlDark" viewBox="0 0 132 132">
+      <g filter="url(#lift)" stroke="#dcfff1" stroke-opacity=".75" stroke-width="1">
+        <rect x="78" y="16" width="50" height="30" rx="6" fill="url(#gGreen)"/>
+        <rect x="78" y="86" width="50" height="30" rx="6" fill="url(#gGreen)"/>
+      </g>
+      <g fill="url(#hi)"><rect x="78" y="16" width="50" height="30" rx="6"/><rect x="78" y="86" width="50" height="30" rx="6"/></g>
+      <rect x="4" y="51" width="50" height="30" rx="6" fill="url(#gCoral)" filter="url(#glow)"/>
+      <rect x="64.75" y="4" width="2.5" height="124" rx="1.25" fill="#ffffff" filter="url(#glow)"/>
+    </symbol></defs></svg>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Loadout Labs home"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#labsDark"/></svg><span class="wordmark"><b>loadout</b><span class="light">labs</span><sup class="tm">&trade;</sup></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../loadline/index.html">Loadline</a>
+      <a href="index.html" aria-current="page">Readyline</a>
+      <a href="support.html">Support</a>
+      <!-- Security comes back when Readyline has its own security page;
+           Loadline's describes Loadline, not Readyline. -->
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 132 132" preserveAspectRatio="xMidYMid meet" focusable="false"><rect x="78" y="16" width="50" height="30" rx="6" fill="rgba(95,211,166,.12)" stroke="rgba(150,240,205,.45)" stroke-width=".4"/><rect x="78" y="86" width="50" height="30" rx="6" fill="rgba(95,211,166,.12)" stroke="rgba(150,240,205,.45)" stroke-width=".4"/><rect x="4" y="51" width="50" height="30" rx="6" fill="rgba(255,107,74,.26)" stroke="rgba(255,138,111,.6)" stroke-width=".5"/><rect x="65.5" y="4" width="1" height="124" rx=".5" fill="rgba(255,255,255,.55)"/></svg></div>
+    <div class="wrap">
+      <!-- The Readyline mark on a frosted badge: the coral draft waits on the
+           left; across the ink line, the Ready column has its place open. -->
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#rlDark"/></svg></div>
+      <p class="eyebrow"><span class="wordmark" style="font-size:1rem"><b>ready</b><span class="light">line</span></span> &middot; for Jira Cloud &middot; coming soon</p>
+      <h1>Rovo writes tickets. Readyline makes the backlog ready.</h1>
+      <p class="lede">Readyline will turn business conversations into a ready-to-build Jira backlog, and check every item against your team's own Definition of Ready before it reaches Jira.</p>
+      <div class="actions">
+        <a class="button" href="#how">How it will work</a>
+        <span class="button" aria-disabled="true">Coming soon</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT SPOT: when the owner approves Readyline web-page screenshots
+       (from C:/Dev/readyline/docs/marketplace/screenshots/), replace this notice
+       with a <div class="frame"> image, as on loadline/index.html. -->
+  <div class="wrap float">
+    <div class="notice" role="note">
+      <p class="label">In development</p>
+      <p>Readyline isn't available yet. This page describes what we're building; details may change before it launches.</p>
+    </div>
+  </div>
+
+  <section class="statement" aria-label="Why Readyline">
+    <div class="wrap">
+      <p>A ticket isn't ready because it exists. It's ready when it meets <b>your team's</b> Definition of Ready.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="how" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">How it will work</p>
+        <h2>From conversation to a ready backlog</h2>
+        <p>Each step is guided, and people approve before anything is written to Jira.</p>
+      </div>
+      <ol class="chain">
+        <li><h3>Conversation in</h3><p>Meeting notes, an intake form, a document or a rough idea, pasted in or read from existing Jira issues.</p></li>
+        <li><h3>Portfolio items</h3><p>Epics, features and enablers, each with a problem statement, an outcome and how success will be measured.</p></li>
+        <li><h3>Vertically sliced stories</h3><p>Thin slices of user value through every layer, using a named splitting pattern, with Given/When/Then acceptance criteria.</p></li>
+        <li><h3>Subtasks</h3><p>Each story broken into subtasks, with optional hour estimates, ready for Sprint Planning.</p></li>
+        <li class="gate"><h3>The readiness gate</h3><p>Every item is checked against your team's Definition of Ready. Anything missing is listed, and nothing is pushed while a gap is open, unless a person waives it.</p></li>
+      </ol>
+      <p class="chain-note">Gaps become open questions; Readyline never invents detail to fill them.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rovo">
+    <div class="wrap">
+      <div class="section-head"><p class="label">With or without Rovo</p><h2 id="rovo">Works alongside Rovo, not against it</h2></div>
+      <div class="features">
+        <div class="feature"><span class="n">01</span><h3>Takes Rovo's drafts</h3><p>If your team uses Rovo, Readyline will take the issues Rovo creates in Jira, or text it drafts, and add what a ticket alone doesn't cover: structure, slicing and your readiness rules.</p></div>
+        <div class="feature"><span class="n">02</span><h3>Fine without Rovo</h3><p>No Rovo licence? Paste in notes or start from the issues already in Jira. Everything Readyline does itself is guided steps and clear rules.</p></div>
+        <div class="feature"><span class="n">03</span><h3>Your team's rules</h3><p>Each team will own its Definition of Ready, with a sensible default to start from. Scrum teams check at Sprint Planning; Kanban teams at the start of their board.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="trust">
+    <div class="wrap">
+      <div class="section-head"><p class="label">Built to be trusted</p><h2 id="trust">Your backlog stays in Atlassian</h2></div>
+      <div class="features">
+        <div class="feature"><h3>No AI of its own</h3><p>Readyline makes no AI calls of its own. When you use Rovo, the drafting is Rovo's, on your own Rovo usage.</p></div>
+        <div class="feature"><h3>Zero egress</h3><p>Readyline is being built to call no outside services and send nothing to Loadout Labs.</p></div>
+        <div class="feature"><h3>Runs on Atlassian</h3><p>Built on Atlassian Forge, with its data in Atlassian-hosted storage, and designed to qualify for Atlassian's Runs on Atlassian programme.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="scope">
+    <div class="wrap">
+      <h2 id="scope">Readyline stops at "ready"</h2>
+      <p>Readyline gets work ready to build; execution stays in Jira. Knowing which team can start it, and when, is a job for capacity and ranking. That's <a href="../loadline/index.html">Loadline</a>, our portfolio capacity app for Jira.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Loadout Labs LLC</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="dpa.html">DPA</a>
+      <a href="../terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="sla.html">Support SLA</a>
+      <a href="../loadline/index.html">Loadline</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
