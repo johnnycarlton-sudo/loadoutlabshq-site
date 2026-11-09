@@ -17,6 +17,15 @@
   /* min-width: 0 and min(…, 100%) let the cards drop to one column on a
      phone instead of forcing the page wider than the screen. */
   .chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); gap: 14px; counter-reset: link; min-width: 0; }
+  /* Wide screens: three cards on top, two below, each lower card centred on
+     the gap above it. Six thin columns, each card spans two; card 4 starts
+     one column in (under the 1-2 gap), card 5 three columns in (2-3 gap). */
+  @media (min-width: 760px) {
+    .chain { grid-template-columns: repeat(6, 1fr); }
+    .chain li { grid-column: span 2; }
+    .chain li:nth-child(4) { grid-column: 2 / span 2; }
+    .chain li:nth-child(5) { grid-column: 4 / span 2; }
+  }
   .chain li { counter-increment: link; border-radius: 16px; padding: 22px 20px; background: var(--muted-chip); display: grid; gap: 6px; align-content: start; position: relative; }
   .chain li::before { content: "0" counter(link); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--signal); }
   .chain li p { color: var(--ink-soft); font-size: 0.95rem; }
