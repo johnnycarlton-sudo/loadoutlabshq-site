@@ -164,7 +164,7 @@ body.hero-shapes .badge {
 body.loadline.hero-shapes .page-head { background: radial-gradient(circle at 30% 20%, #1f2440, #0d0f18 70%); }
 body.loadline.hero-shapes .page-head::after { background: #2f5bea; opacity: 0.35; }
 /* Level, never tilted: Loadline's load line is horizontal by definition. */
-body.loadline.hero-shapes .hero-art { top: 16%; left: 68%; width: min(36vw, 520px); transform: none; opacity: 0.6; }
+body.loadline.hero-shapes .hero-art { top: 16%; left: 68%; width: min(36vw, 520px); transform: none; opacity: 0.32; }
 
 /* Browsers without background blur get near-solid panels instead of
    see-through ones, so text on them stays easy to read. */
