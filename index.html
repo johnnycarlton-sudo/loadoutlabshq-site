@@ -8,9 +8,10 @@
 <meta name="description" content="Loadout Labs builds focused software that turns hard decisions into real results. Our first product is Loadline, portfolio capacity and readiness for Jira.">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="preview.css">
 <link rel="icon" type="image/svg+xml" href="assets/labs-favicon.svg">
 
-<!-- Home page only: the full-screen splash and the two product cards. -->
+<!-- Home page only: the full-screen splash and the three product cards. -->
 <style>
   /* The splash fills the first screen; the header floats over it. Text on the
      left, the whiteboard drawing on the right. */
@@ -41,6 +42,7 @@
 </style>
 </head>
 <body class="hero-shapes">
+<div class="preview-band" role="note">Preview: Planline is a working name</div>
 <!-- Glass logo definitions, drawn by the <use> elements below. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6ff" stop-opacity=".62"/><stop offset="1" stop-color="#6d8dff" stop-opacity=".26"/></linearGradient><linearGradient id="gClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".16"/></linearGradient><linearGradient id="gCoralSolid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb09d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="llBarDark" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="120">
       <stop offset="0" stop-color="#ffb3a1" stop-opacity=".98"/><stop offset=".2125" stop-color="#ff6b4a" stop-opacity=".88"/>
@@ -73,6 +75,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="loadline/index.html">Loadline</a>
       <a href="readyline/index.html">Readyline</a>
+      <a href="planline/index.html">Planline</a>
       <a href="support.html">Support</a>
       <a href="about.html">About</a>
     </nav>
@@ -113,6 +116,16 @@
           <p>A backlog that's ready to build, each item checked against your own Definition of Ready.</p>
           <div class="actions"><a class="button" href="readyline/index.html">Preview Readyline for Jira Cloud</a></div>
         </div>
+        <div class="feature">
+          <!-- No product screenshot exists yet: the thumbnail is an illustration
+               of a planned screen, with example data. "Planline" is a working name. -->
+          <a class="frame thumb" href="planline/index.html" aria-label="Preview Planline"><img src="assets/screens/planline-preview.svg" width="1840" height="900" loading="lazy"
+            alt="Illustration of a planned Planline screen: a work item with three acceptance criteria, two proved by evidence and one missing, so it can't move to Done yet."></a>
+          <span class="chip">Coming soon</span>
+          <h3>Planline</h3>
+          <p>Proof that work is really done: each acceptance criterion tied to evidence, and a named approver before Done.</p>
+          <div class="actions"><a class="button" href="planline/index.html">Preview Planline for Jira Cloud</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -126,6 +139,7 @@
       <a href="terms.html">Terms</a>
       <a href="loadline/index.html">Loadline</a>
       <a href="readyline/index.html">Readyline</a>
+      <a href="planline/index.html">Planline</a>
       <a href="support.html">Support</a>
       <a href="about.html">About</a>
     </nav>
