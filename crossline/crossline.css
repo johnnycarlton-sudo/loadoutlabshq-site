@@ -1,62 +1,62 @@
 /*
- * Sureline's own accent colour and glass styling, for every page in
- * /sureline (body.sureline). Sureline is in development.
+ * Crossline's own accent colour and glass styling, for every page in
+ * /crossline (body.crossline). Crossline is in development.
  *
  * Like readyline/readyline.css, this redefines --signal and friends so links,
- * labels and buttons pick up Sureline violet, and leaves styles.css, glass.css
+ * labels and buttons pick up Crossline violet, and leaves styles.css, glass.css
  * and the other product pages unchanged. The glass rules that Readyline keeps
  * in glass.css live here instead, so the whole product can be renamed or
  * removed by touching only this folder.
  */
-body.sureline {
-  --p-plan: #7c3aed;         /* Sureline signature colour: violet */
+body.crossline {
+  --p-plan: #7c3aed;         /* Crossline signature colour: violet */
   --p-plan-text: #6a2fd6;    /* violet for text on light backgrounds */
   --p-plan-dark: #b49cff;    /* violet on dark backgrounds */
   --signal: var(--p-plan-text);
   --signal-soft: color-mix(in srgb, var(--p-plan) 11%, var(--p-paper));
   --on-signal: #ffffff;
-  --grad-sureline: linear-gradient(135deg, #ff6b4a 0%, #c2508f 30%, #7c3aed 70%, #4c1d95 100%);
+  --grad-crossline: linear-gradient(135deg, #ff6b4a 0%, #c2508f 30%, #7c3aed 70%, #4c1d95 100%);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.sureline {
+  :root:not([data-theme="light"]) body.crossline {
     --signal: var(--p-plan-dark);
     --signal-soft: color-mix(in srgb, var(--p-plan-dark) 16%, var(--p-dark-bg));
     --on-signal: var(--p-dark-bg);
   }
 }
-:root[data-theme="dark"] body.sureline {
+:root[data-theme="dark"] body.crossline {
   --signal: var(--p-plan-dark);
   --signal-soft: color-mix(in srgb, var(--p-plan-dark) 16%, var(--p-dark-bg));
   --on-signal: var(--p-dark-bg);
 }
-body.sureline .page-head { background: var(--grad-sureline); }
-body.sureline .feature .n { background-image: linear-gradient(135deg, #ff6b4a, #7c3aed); }
+body.crossline .page-head { background: var(--grad-crossline); }
+body.crossline .feature .n { background-image: linear-gradient(135deg, #ff6b4a, #7c3aed); }
 
 /* Glass theme, as glass.css does for Readyline: the same dark architectural
    band, glowing violet. The Done column's line stays upright: a vertical line
    divides workflow columns. */
-body.sureline.hero-shapes .page-head { background: radial-gradient(circle at 30% 20%, #251a3d, #100c18 70%); }
-body.sureline.hero-shapes .page-head::after { background: #7c3aed; opacity: 0.38; }
-body.sureline.hero-shapes .hero-art { top: 6%; left: 70%; width: min(26vw, 380px); transform: none; opacity: 0.7; }
-body.sureline::before {
+body.crossline.hero-shapes .page-head { background: radial-gradient(circle at 30% 20%, #251a3d, #100c18 70%); }
+body.crossline.hero-shapes .page-head::after { background: #7c3aed; opacity: 0.38; }
+body.crossline.hero-shapes .hero-art { top: 6%; left: 70%; width: min(26vw, 380px); transform: none; opacity: 0.7; }
+body.crossline::before {
   background:
     radial-gradient(42rem 30rem at 8% 35%, rgba(255, 107, 74, 0.1), transparent 62%),
     radial-gradient(48rem 34rem at 92% 50%, rgba(124, 58, 237, 0.15), transparent 62%),
     radial-gradient(34rem 26rem at 40% 105%, rgba(76, 29, 149, 0.1), transparent 62%);
 }
-body.sureline .notice,
-body.sureline .proof {
+body.crossline .notice,
+body.crossline .proof {
   background: color-mix(in srgb, var(--surface) 95%, transparent);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
 }
-body.sureline .chain li {
+body.crossline .chain li {
   background: var(--glass-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge);
 }
-body.sureline .chain li.gate { background: color-mix(in srgb, #7c3aed 13%, transparent); box-shadow: var(--glass-shadow), inset 0 0 0 2px var(--signal); }
+body.crossline .chain li.gate { background: color-mix(in srgb, #7c3aed 13%, transparent); box-shadow: var(--glass-shadow), inset 0 0 0 2px var(--signal); }
