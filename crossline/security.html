@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossline Security</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How the Crossline app for Jira Cloud keeps your data safe: it runs on Atlassian, sends nothing outside it, and follows Jira permissions and your team roles.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../glass.css">
+<link rel="stylesheet" href="crossline.css">
+<link rel="icon" type="image/svg+xml" href="../assets/crossline-favicon.svg">
+</head>
+<body class="crossline hero-shapes">
+<!-- Glass logo definitions, drawn by the <use> elements below. "srDark" is
+     icon option B ("Signed off") in glass: the coral item waits on the near
+     side of the ink line; in the Done column the item carries its criteria
+     and the sign-off seal. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ccff" stop-opacity=".62"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".26"/></linearGradient><linearGradient id="gClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".16"/></linearGradient><linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a1" stop-opacity=".98"/><stop offset="1" stop-color="#ff6b4a" stop-opacity=".82"/></linearGradient><linearGradient id="gCoralSolid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb09d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="softglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="lift" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3" result="s"/><feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="s" operator="in" result="sc"/><feMerge><feMergeNode in="sc"/><feMergeNode in="SourceGraphic"/></feMerge></filter><path id="labsL" d="M12 8h14a4 4 0 0 1 4 4v90h90a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><symbol id="labsDark" viewBox="0 0 132 132">
+      <use href="#labsL" fill="url(#gCoralSolid)" opacity=".9" filter="url(#softglow)"/>
+      <g filter="url(#lift)" stroke="#ffffff" stroke-opacity=".7" stroke-width="1">
+        <rect x="40" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="80" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="40" y="22" width="34" height="34" rx="5" fill="url(#gClear)"/>
+      </g>
+      <g fill="url(#hi)"><rect x="40" y="62" width="34" height="34" rx="5"/><rect x="80" y="62" width="34" height="34" rx="5"/><rect x="40" y="22" width="34" height="34" rx="5"/></g>
+      <rect x="80" y="22" width="34" height="34" rx="5" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3" stroke-dasharray="7 6" filter="url(#softglow)"/>
+    </symbol><symbol id="srDark" viewBox="0 0 132 132">
+      <rect x="10" y="52" width="28" height="28" rx="6" fill="url(#gCoral)" filter="url(#glow)"/>
+      <g filter="url(#lift)" stroke="#efe9ff" stroke-opacity=".75" stroke-width="1">
+        <rect x="62" y="12" width="60" height="92" rx="8" fill="url(#gViolet)"/>
+      </g>
+      <rect x="62" y="12" width="60" height="92" rx="8" fill="url(#hi)"/>
+      <g fill="#ffffff" fill-opacity=".8"><rect x="72" y="28" width="40" height="7" rx="3.5"/><rect x="72" y="44" width="40" height="7" rx="3.5"/><rect x="72" y="60" width="24" height="7" rx="3.5"/></g>
+      <circle cx="110" cy="102" r="17" fill="rgba(124,58,237,.55)" stroke="#ffffff" stroke-opacity=".9" stroke-width="2.5" filter="url(#softglow)"/>
+      <path d="M102.5 102.5l5 5 9.5-10" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="48.75" y="4" width="2.5" height="124" rx="1.25" fill="#ffffff" filter="url(#glow)"/>
+    </symbol></defs></svg>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Loadout Labs home"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#labsDark"/></svg><span class="wordmark"><b>loadout</b><span class="light">labs</span><sup class="tm">&trade;</sup></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../loadline/index.html">Loadline</a>
+      <a href="../readyline/index.html">Readyline</a>
+      <a href="index.html">Crossline</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="support.html">Support</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Crossline</p>
+      <h1>Security and privacy</h1>
+      <p class="lede">Crossline runs entirely on Atlassian's cloud. Your evidence never leaves Atlassian, and each person sees and changes only what Jira and your team's roles allow.</p>
+      <div class="waterline" data-label="Runs on Atlassian"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="where">
+    <div class="wrap">
+      <h2 id="where">Where your data lives</h2>
+      <div class="grid-3">
+        <div><h3>Atlassian-hosted</h3><p>Crossline is built on Atlassian Forge. Its data is in Atlassian-hosted storage, in a separate database for each Jira site, encrypted by the platform.</p></div>
+        <div><h3>No data leaves Atlassian</h3><p>Crossline calls no outside services, uses no AI service and sends nothing to Loadout Labs. It reads attached test reports through Jira and never opens the links people add. It is built to qualify for Atlassian's Runs on Atlassian programme.</p></div>
+        <div><h3>Data residency</h3><p>Crossline's data follows your site's data residency region, because it uses only Atlassian-hosted storage.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="access">
+    <div class="wrap">
+      <h2 id="access">Who sees and changes what</h2>
+      <ul class="plain">
+        <li>Crossline reads Jira as the person using it, so people see only work items Jira lets them see, checked on every request.</li>
+        <li>Approving a work item as Done, waiving a criterion and editing a team's Definition of Done are limited to the people named in that team's roles (Done approver, Waiver approver, Definition of Done editor). Jira admins step in only while a role is empty, and the record says so.</li>
+        <li>Only people can approve, sign off, waive or hold a role. AI agents can't, and work done by an agent is labelled as such. By default the Done approver can't be the work item's assignee.</li>
+        <li>Team roles and the Done gate's site-wide switch are for Jira admins only, checked on every request.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="jira">
+    <div class="wrap">
+      <h2 id="jira">What Crossline does in Jira</h2>
+      <ul class="plain">
+        <li>It writes one small, search-only <code>crossline</code> issue property on the work items it checks, so teams can search for approved work.</li>
+        <li>It never edits a work item's fields, description or status, and never deletes anything.</li>
+        <li>The Done gate is optional: a Jira admin adds it to the move to Done. It reads only Crossline's own record, not the issue property, so editing the property by hand can't open it, and Crossline flags the mismatch.</li>
+        <li>Crossline makes no AI calls itself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="scopes">
+    <div class="wrap">
+      <h2 id="scopes">Permissions it asks for</h2>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Scope</th><th scope="col">Used for</th></tr></thead><tbody><tr><td><code>read:jira-work</code></td><td>Work items, their acceptance criteria, attached test reports, links, projects and search</td></tr><tr><td><code>write:jira-work</code></td><td>Only the search-only <code>crossline</code> issue property</td></tr><tr><td><code>read:jira-user</code></td><td>Checking that an account is a person before it can approve, sign off, waive or hold a role</td></tr><tr><td><code>report:personal-data</code></td><td>Atlassian's weekly personal data reporting</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="personal">
+    <div class="wrap">
+      <h2 id="personal">Personal data</h2>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Stored</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Atlassian account IDs</td><td>Team roles, settings and their history, and who added evidence, signed off, vouched for a link, waived, approved or withdrew an approval</td></tr><tr><td>Text people type</td><td>Waiver reasons, and the address and label of links added as evidence</td></tr></tbody></table></div>
+      <p>No email addresses, display names, passwords or credentials are stored. Every week Crossline reports its stored accounts to Atlassian; a closed account becomes "Former user" everywhere it is stored and is removed from team roles. History is kept while Crossline is installed. When Crossline is uninstalled, Atlassian deletes its data; <code>crossline</code> issue properties already on work items stay in Jira.</p>
+      <p>The full details are in the <a href="privacy.html">privacy policy</a> and the <a href="dpa.html">data processing addendum</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="report">
+    <div class="wrap">
+      <h2 id="report">Report a security issue</h2>
+      <p>Email <a href="mailto:security@loadoutlabshq.com">security@loadoutlabshq.com</a>. Please include the steps to reproduce the issue, and don't share it publicly until we have fixed it.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Loadout Labs LLC</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="dpa.html">DPA</a>
+      <a href="terms.html">Terms</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="support.html">Support</a>
+      <a href="sla.html">Support SLA</a>
+      <a href="../loadline/index.html">Loadline</a>
+      <a href="../readyline/index.html">Readyline</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

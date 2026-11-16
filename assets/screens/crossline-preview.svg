@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 900" width="1840" height="900" font-family="'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif">
-  <!-- Illustration of a planned Crossline screen (no product screenshot exists
-       yet). Example data only; the approver is the placeholder "Alex Morgan". -->
+  <!-- Illustration of a Crossline screen, the work item panel (not a
+       screenshot). Example data only; the approver is the placeholder "Alex Morgan". -->
   <rect width="1840" height="900" fill="#f4f2fa"/>
   <rect x="0" y="0" width="1840" height="96" fill="#ffffff"/>
   <rect x="0" y="95" width="1840" height="2" fill="#e6e2f2"/>

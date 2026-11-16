@@ -3,15 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Crossline is in development for the third product; it is not final.
-     Every file that contains the name is listed in the preview's report. -->
 <title>Crossline for Jira</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Crossline, coming soon from Loadout Labs: every acceptance criterion tied to evidence, and a named approver before work counts as Done in Jira.">
-<meta name="robots" content="noindex">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../glass.css">
-<link rel="stylesheet" href="../preview.css">
 <link rel="icon" type="image/svg+xml" href="../assets/crossline-favicon.svg">
 <link rel="stylesheet" href="crossline.css">
 <!-- Page-only styles: the chain, the "In development" notice and the
@@ -71,7 +67,6 @@
 </style>
 </head>
 <body class="crossline hero-shapes">
-<div class="preview-band" role="note">Preview: Crossline is in development</div>
 <!-- Glass logo definitions, drawn by the <use> elements below. "srDark" is
      icon option B ("Signed off") in glass: the coral item waits on the near
      side of the ink line; in the Done column the item carries its criteria
@@ -105,7 +100,8 @@
       <a href="../loadline/index.html">Loadline</a>
       <a href="../readyline/index.html">Readyline</a>
       <a href="index.html" aria-current="page">Crossline</a>
-      <a href="../support.html">Support</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
       <a href="../about.html">About</a>
     </nav>
   </div>
@@ -118,7 +114,7 @@
       <div class="badge" aria-hidden="true"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#srDark"/></svg></div>
       <p class="eyebrow"><span class="wordmark" style="font-size:1rem"><b>cross</b><span class="light">line</span><sup class="tm">&trade;</sup></span> &middot; for Jira Cloud &middot; coming soon</p>
       <h1>Agents finish the work. Crossline proves it's done.</h1>
-      <p class="lede">Crossline will tie every acceptance criterion to evidence: a test report, a pull request, a reviewer's sign-off. Then a named approver says yes before the work item counts as Done.</p>
+      <p class="lede">Crossline will tie every acceptance criterion on a Jira work item to evidence: a test report, a link to a pull request, a reviewer's sign-off. Then a named Done approver says yes before the work item counts as Done.</p>
       <div class="actions">
         <a class="button" href="#how">How it will work</a>
         <span class="button" aria-disabled="true">Coming soon</span>
@@ -170,13 +166,13 @@
         <p>The same bar for every work item, whether a developer or an AI agent did the work.</p>
       </div>
       <ol class="chain">
-        <li><h3>Criteria in</h3><p>The acceptance criteria already on the work item, however they were written: by hand, by Readyline or by Rovo.</p></li>
-        <li><h3>Evidence per criterion</h3><p>An attached test report, a linked test, a pull request or a reviewer's sign-off, tied to the criterion it proves.</p></li>
-        <li><h3>Gaps in plain sight</h3><p>A criterion with no evidence is shown as missing, never quietly passed.</p></li>
-        <li><h3>A named approver</h3><p>Each team names who signs off on Done, such as the Product Owner, rather than leaving it to whoever has admin rights.</p></li>
-        <li class="gate"><h3>The Done gate</h3><p>The move to Done waits until every criterion has its proof, or a person records a waiver and the reason for it.</p></li>
+        <li><h3>Criteria in</h3><p>The acceptance criteria in the work item's description, whoever wrote them: a person, Readyline or Rovo.</p></li>
+        <li><h3>Evidence per criterion</h3><p>An attached test report with tests tagged to the criterion, a linked test work item that's Done, a link someone vouches for, such as a pull request, or a reviewer's sign-off.</p></li>
+        <li><h3>Gaps in plain sight</h3><p>Each criterion shows as Proved, Failing, Missing or Waived. A missing one is never quietly passed.</p></li>
+        <li><h3>A named approver</h3><p>Each team names its Done approver, such as the Product Owner. Jira admins step in only while the role is empty, and the record says so.</p></li>
+        <li class="gate"><h3>The Done gate</h3><p>An optional workflow rule: the move to Done waits for the approval, with every criterion proved, or waived by a named Waiver approver with a reason.</p></li>
       </ol>
-      <p class="chain-note">Every sign-off is kept: who approved, when, and on what evidence.</p>
+      <p class="chain-note">Every sign-off is kept: who approved, when, and on what evidence. Change a criterion after approval and the approval goes out of date.</p>
     </div>
   </section>
 
@@ -184,9 +180,20 @@
     <div class="wrap">
       <div class="section-head"><p class="label">Built for agent work</p><h2 id="agents">Review what was proved, not everything again</h2></div>
       <div class="features">
-        <div class="feature"><span class="n">01</span><h3>Less re-checking</h3><p>Reviewers can't take an agent's "done" on trust. Crossline will show which criteria already have proof, so review time goes on the gaps.</p></div>
-        <div class="feature"><span class="n">02</span><h3>Uses what Jira knows</h3><p>Attachments, links and test issues on the work item, development activity Jira already shows, and sign-offs recorded in Crossline.</p></div>
-        <div class="feature"><span class="n">03</span><h3>Your team's Definition of Done</h3><p>Each team will decide which kinds of evidence count, and who approves, with a sensible default to start from.</p></div>
+        <div class="feature"><span class="n">01</span><h3>A person always approves</h3><p>Work assigned to an AI agent, or started from Jira's Agents button, is labelled as an agent's work. Only people can approve, sign off or waive.</p></div>
+        <div class="feature"><span class="n">02</span><h3>Less re-checking</h3><p>Reviewers can't take an agent's "done" on trust. Crossline shows which criteria already have proof, so review time goes on the gaps.</p></div>
+        <div class="feature"><span class="n">03</span><h3>Your team's Definition of Done</h3><p>Each team decides which kinds of evidence count, which work types the gate checks, and whether the approver may be the assignee, starting from a sensible default.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="where">
+    <div class="wrap">
+      <div class="section-head"><p class="label">In Jira</p><h2 id="where">Where your team sees it</h2></div>
+      <div class="features">
+        <div class="feature"><h3>On the work item</h3><p>The Crossline panel lists each criterion with its evidence, and holds the waivers and the approval.</p></div>
+        <div class="feature"><h3>Waiting on me</h3><p>Under Apps, each Done approver sees the work ready for their approval and any approval that went out of date.</p></div>
+        <div class="feature"><h3>Done without proof</h3><p>The team's Crossline page lists work that reached Done without a valid approval, even where the Done gate isn't used.</p></div>
       </div>
     </div>
   </section>
@@ -195,8 +202,8 @@
     <div class="wrap">
       <div class="section-head"><p class="label">Built to be trusted</p><h2 id="trust">Your evidence stays in Atlassian</h2></div>
       <div class="features">
-        <div class="feature"><h3>No AI of its own</h3><p>Crossline will check evidence with clear rules, so the same work item always gets the same answer.</p></div>
-        <div class="feature"><h3>Zero egress</h3><p>Crossline is being built to call no outside services and send nothing to Loadout Labs.</p></div>
+        <div class="feature"><h3>No AI of its own</h3><p>Crossline checks evidence with clear rules, so the same work item always gets the same answer.</p></div>
+        <div class="feature"><h3>Zero egress</h3><p>Crossline calls no outside services and sends nothing to Loadout Labs. It reads test reports through Jira and never opens the links people add. See <a href="security.html">security</a>.</p></div>
         <div class="feature"><h3>Runs on Atlassian</h3><p>Built on Atlassian Forge, with its data in Atlassian-hosted storage, and designed to qualify for Atlassian's Runs on Atlassian programme.</p></div>
       </div>
     </div>
@@ -214,12 +221,14 @@
   <div class="wrap">
     <span>&copy; 2026 Loadout Labs LLC</span>
     <nav aria-label="Footer">
-      <a href="../privacy.html">Privacy</a>
-      <a href="../terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="dpa.html">DPA</a>
+      <a href="terms.html">Terms</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
+      <a href="sla.html">Support SLA</a>
       <a href="../loadline/index.html">Loadline</a>
       <a href="../readyline/index.html">Readyline</a>
-      <a href="index.html" aria-current="page">Crossline</a>
-      <a href="../support.html">Support</a>
       <a href="../about.html">About</a>
     </nav>
   </div>
