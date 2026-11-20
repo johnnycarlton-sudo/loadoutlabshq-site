@@ -1,0 +1,184 @@
+// Builds the website's "highlight" images for Loadline and Readyline
+// (1840 x 900): a headline and a short line of detail on the left, and the
+// important part of a product screenshot on a white card on the right.
+// They match Crossline's website images (made by Crossline's own
+// make-highlights.mjs with WEB=1): no product logo in the image, because
+// the page around it already shows the logo.
+//
+// Sources: the plain screenshots in assets/screens/ (portfolio.png,
+// team-timeline.png and so on), captured from the development apps on the
+// test site with the placeholder name "Alex Morgan". They are kept so the
+// images can be rebuilt; the pages now show the *-highlight.png files.
+//
+// The folder starts with "_" so GitHub Pages (Jekyll) does not publish it.
+// Not part of any app. Uses sharp, opentype.js and the Sora / IBM Plex
+// fonts already installed beside Loadline's image script, so nothing new is
+// installed. Run from anywhere:  node _tools/make-highlights.mjs
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const LOADLINE_IMAGES = 'C:/Dev/loadline/docs/marketplace/images';
+const require = createRequire(path.join(LOADLINE_IMAGES, 'make-images.mjs'));
+const sharp = require('sharp');
+const opentype = require('opentype.js');
+
+const HERE = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
+const SCREENS = path.join(HERE, '..', 'assets', 'screens');
+const font = (pkg, file) => opentype.loadSync(path.join(LOADLINE_IMAGES, 'node_modules', '@fontsource', pkg, 'files', file));
+const SORA_BOLD = font('sora', 'sora-latin-700-normal.woff');
+const PLEX = font('ibm-plex-sans', 'ibm-plex-sans-latin-400-normal.woff');
+
+const W = 1840;
+const H = 900;
+const INK = '#1E1E24';
+const SOFT = '#55556A';
+const CORAL = '#FF6B4A'; // the Loadout Labs line under every headline
+
+// Each product keeps its own colour: a pale page tint and a bottom bar.
+const PRODUCTS = {
+  loadline: { bg: '#F2F5FF', bar: '#2F5BEA', edge: '#DCE3FB', shadow: '#2F5BEA' },
+  readyline: { bg: '#EEFAF5', bar: '#0E9F6E', edge: '#D3EFE3', shadow: '#0E9F6E' },
+};
+
+/** Text as outline paths, wrapped to a width. */
+const lines = (f, str, x, y, size, maxWidth, leading) => {
+  const words = str.split(' ');
+  const out = [];
+  let line = '';
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (f.getAdvanceWidth(next, size) > maxWidth && line) {
+      out.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  out.push(line);
+  return { d: out.map((l, i) => f.getPath(l, x, y + i * leading, size).toPathData(2)).join(' '), count: out.length };
+};
+
+/** The left-hand text: coral line, headline and detail, centred vertically. */
+const textColumn = (headline, detail, width) => {
+  const headCount = lines(SORA_BOLD, headline, 0, 0, 52, width, 64).count;
+  const subCount = lines(PLEX, detail, 0, 0, 26, width, 40).count;
+  const blockHeight = 100 + (headCount - 1) * 64 + 36 + subCount * 40;
+  const ruleY = Math.round((H - blockHeight) / 2);
+  const head = lines(SORA_BOLD, headline, 80, ruleY + 100, 52, width, 64);
+  const sub = lines(PLEX, detail, 80, ruleY + 100 + head.count * 64 + 36, 26, width, 40);
+  return `<rect x="80" y="${ruleY}" width="72" height="8" rx="4" fill="${CORAL}"/>
+    <path d="${head.d}" fill="${INK}"/>
+    <path d="${sub.d}" fill="${SOFT}"/>`;
+};
+
+/**
+ * Builds one image.
+ * @param {object} spec
+ * @param {string} spec.product - "loadline" or "readyline" (colours)
+ * @param {string} spec.source - screenshot file in assets/screens
+ * @param {number[]} spec.crop - [left, top, width, height] of the part to show
+ * @param {number} spec.cardWidth - width of the screenshot card in the image
+ * @param {string} spec.out - file written to assets/screens
+ */
+const build = async ({ product, source, crop, cardWidth, headline, detail, out }) => {
+  const colours = PRODUCTS[product];
+  const [left, top, width, height] = crop;
+  const scale = cardWidth / width;
+  const w = Math.round(width * scale);
+  const h = Math.round(height * scale);
+  const shot = await sharp(path.join(SCREENS, source))
+    .extract({ left, top, width, height })
+    .resize(w, h, { kernel: 'lanczos3' })
+    .sharpen({ sigma: 0.5 })
+    .png()
+    .toBuffer();
+  // The card sits against the right edge, centred vertically.
+  const x = W - 72 - w;
+  const y = Math.round((H - h) / 2);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    <defs><filter id="s" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="${colours.shadow}" flood-opacity="0.16"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="${colours.bg}"/>
+    <rect x="0" y="${H - 10}" width="${W}" height="10" fill="${colours.bar}"/>
+    ${textColumn(headline, detail, x - 80 - 70)}
+    <rect x="${x - 14}" y="${y - 14}" width="${w + 28}" height="${h + 28}" rx="18" fill="#FFFFFF" stroke="${colours.edge}" stroke-width="2" filter="url(#s)"/>
+  </svg>`;
+  await sharp(Buffer.from(svg))
+    .composite([{ input: shot, left: x, top: y }])
+    .png()
+    .toFile(path.join(SCREENS, out));
+  console.log('wrote', out, `(screenshot at ${Math.round(scale * 100)}%)`);
+};
+
+/* Loadline ------------------------------------------------------------------ */
+
+await build({
+  product: 'loadline',
+  source: 'portfolio.png',
+  crop: [40, 220, 1750, 680],
+  cardWidth: 1180,
+  headline: 'Rank the portfolio and know why',
+  detail: 'Projects ranked by an adjustable priority score, each with its status, expected finish and confidence, and what to watch out for.',
+  out: 'portfolio-highlight.png',
+});
+
+await build({
+  product: 'loadline',
+  source: 'team-timeline.png',
+  crop: [40, 95, 1770, 640],
+  cardWidth: 1180,
+  headline: 'Start dates you can defend',
+  detail: "When each team is free, from committed work in Jira and queued work in rank order, with the epic that decides each date.",
+  out: 'team-timeline-highlight.png',
+});
+
+await build({
+  product: 'loadline',
+  source: 'team-view.png',
+  crop: [40, 160, 1230, 720],
+  cardWidth: 1080,
+  headline: 'Every team, one clear answer',
+  detail: 'When the team is ready for new work, its next free time and what ends it, the specialists it relies on, and free days by month.',
+  out: 'team-view-highlight.png',
+});
+
+await build({
+  product: 'loadline',
+  source: 'project-view.png',
+  crop: [40, 160, 1790, 680],
+  cardWidth: 1180,
+  headline: 'Status with evidence, not opinion',
+  detail: 'Every epic in a project with its dates, confidence and status, and the evidence behind each rating.',
+  out: 'project-view-highlight.png',
+});
+
+/* Readyline ----------------------------------------------------------------- */
+
+await build({
+  product: 'readyline',
+  source: 'readyline-backlog.png',
+  crop: [10, 190, 1240, 672],
+  cardWidth: 1100,
+  headline: 'A backlog that is ready, or says why not',
+  detail: 'Every feature and story shows whether it is ready or how many gaps it has, and the banner counts what is ready for Sprint Planning.',
+  out: 'readyline-backlog-highlight.png',
+});
+
+await build({
+  product: 'readyline',
+  source: 'readyline-readiness-check.png',
+  crop: [940, 145, 895, 680],
+  cardWidth: 1000,
+  headline: "Your team's Definition of Ready, checked for you",
+  detail: 'Each story is checked against the team\'s own rules. A gap is resolved, or waived by a named person with a reason.',
+  out: 'readyline-readiness-check-highlight.png',
+});
+
+await build({
+  product: 'readyline',
+  source: 'readyline-ready-at-planning.png',
+  crop: [10, 20, 1815, 620],
+  cardWidth: 1180,
+  headline: 'Approved, pushed, then measured',
+  detail: 'How much work was really ready when each sprint was planned, so the team can see whether readiness is improving.',
+  out: 'readyline-ready-at-planning-highlight.png',
+});
