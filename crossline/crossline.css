@@ -44,8 +44,7 @@ body.crossline::before {
     radial-gradient(48rem 34rem at 92% 50%, rgba(124, 58, 237, 0.15), transparent 62%),
     radial-gradient(34rem 26rem at 40% 105%, rgba(76, 29, 149, 0.1), transparent 62%);
 }
-body.crossline .notice,
-body.crossline .proof {
+body.crossline .notice {
   background: color-mix(in srgb, var(--surface) 95%, transparent);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
