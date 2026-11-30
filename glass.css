@@ -45,7 +45,7 @@ body::before {
     radial-gradient(44rem 32rem at 94% 55%, rgba(47, 91, 234, 0.14), transparent 62%),
     radial-gradient(34rem 26rem at 50% 105%, rgba(162, 79, 191, 0.1), transparent 62%);
 }
-body.loadline::before {
+body.paceline::before {
   background:
     radial-gradient(42rem 30rem at 8% 35%, rgba(255, 107, 74, 0.1), transparent 62%),
     radial-gradient(48rem 34rem at 92% 50%, rgba(47, 91, 234, 0.18), transparent 62%),
@@ -160,11 +160,11 @@ body.hero-shapes .badge {
   border-color: rgba(255, 255, 255, 0.22);
 }
 
-/* Loadline pages: the same dark band, glowing Loadline blue. */
-body.loadline.hero-shapes .page-head { background: radial-gradient(circle at 30% 20%, #1f2440, #0d0f18 70%); }
-body.loadline.hero-shapes .page-head::after { background: #2f5bea; opacity: 0.35; }
-/* Level, never tilted: Loadline's load line is horizontal by definition. */
-body.loadline.hero-shapes .hero-art { top: 3%; left: 80%; width: min(27vw, 380px); transform: none; opacity: 0.16; }
+/* Paceline pages: the same dark band, glowing Paceline blue. */
+body.paceline.hero-shapes .page-head { background: radial-gradient(circle at 30% 20%, #1f2440, #0d0f18 70%); }
+body.paceline.hero-shapes .page-head::after { background: #2f5bea; opacity: 0.35; }
+/* Level, never tilted: Paceline's load line is horizontal by definition. */
+body.paceline.hero-shapes .hero-art { top: 3%; left: 80%; width: min(27vw, 380px); transform: none; opacity: 0.16; }
 
 /* Browsers without background blur get near-solid panels instead of
    see-through ones, so text on them stays easy to read. */

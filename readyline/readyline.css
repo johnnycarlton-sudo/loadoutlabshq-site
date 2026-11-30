@@ -2,7 +2,7 @@
  * Readyline's own accent colour, for every page in /readyline (body.readyline).
  * The site's components read --signal and friends, so redefining them here
  * re-colours links, labels and buttons in Readyline emerald, and leaves
- * styles.css and the Loadline pages unchanged.
+ * styles.css and the Paceline pages unchanged.
  */
 body.readyline {
   --p-ready: #0e9f6e;        /* Readyline signature colour */

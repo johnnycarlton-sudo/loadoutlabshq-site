@@ -2,7 +2,7 @@
  * Loadout Labs website: shared styles for every page.
  *
  * Layout concept: a load line. A rule runs under each page heading, as in
- * the Loadline mark, where one bar rises past the line. Plain static pages,
+ * the Paceline mark, where one bar rises past the line. Plain static pages,
  * no build step, no tracking.
  *
  * Colours come from the coral brand palette (brand concept 2). It sets a
@@ -29,8 +29,8 @@
   --p-ink: #1e1e24;          /* text, the load line, the Labs squares */
   --p-paper: #f7f7f9;
   --p-labs: #ff6b4a;         /* Loadout Labs accent */
-  --p-primary: #2f5bea;      /* Loadline primary */
-  --p-primary-dark: #7fa0ff; /* Loadline primary on dark backgrounds */
+  --p-primary: #2f5bea;      /* Paceline primary */
+  --p-primary-dark: #7fa0ff; /* Paceline primary on dark backgrounds */
   --p-over: #ff6b4a;         /* the bar that rises past the load line */
   --p-dark-bg: #1e1e24;
   --p-dark-surface: #282830;
@@ -44,13 +44,13 @@
   --ink: var(--p-ink);
   --ink-soft: color-mix(in srgb, var(--p-ink) 72%, var(--p-paper));
   --rule: color-mix(in srgb, var(--p-ink) 15%, var(--p-paper));
-  --signal: var(--p-primary);   /* links, the load line, Loadline's colour */
+  --signal: var(--p-primary);   /* links, the load line, Paceline's colour */
   --signal-soft: color-mix(in srgb, var(--p-primary) 12%, var(--p-paper));
   --on-signal: #ffffff;
   --labs: var(--p-labs);
   --over: var(--p-over);
   --mark-ink: var(--p-ink);     /* the dark parts of the logos */
-  /* Loadline's own status colours (semantic, not decoration) */
+  /* Paceline's own status colours (semantic, not decoration) */
   --good: #2b7a4b;
   --warn: #a8661a;
   --bad: #b2321f;
@@ -179,7 +179,7 @@ main a { overflow-wrap: anywhere; }
 }
 /* Brand lockups: the logo mark (inline SVG, coloured by the palette) and the
    Sora wordmark: "loadout" bold + "labs" light; "load" bold + "line" light
-   in the Loadline colour. */
+   in the Paceline colour. */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -266,7 +266,7 @@ ul.plain, ol.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; ma
 
 .data { font-family: var(--font-data); font-size: 0.9em; }
 
-/* Status chips, in Loadline's own vocabulary */
+/* Status chips, in Paceline's own vocabulary */
 .chip {
   display: inline-block;
   font-family: var(--font-data);
@@ -434,12 +434,12 @@ ol.steps > li > * { grid-column: 2; min-width: 0; }
 /* =====================================================================
    Studio theme (chosen 2026-11-04): every page opens with a gradient band
    (coral to blue, with a faint white grid); the site header floats over it
-   in white. Loadline pages (body.loadline) lean towards Loadline blue.
+   in white. Paceline pages (body.paceline) lean towards Paceline blue.
    Reading pages keep a plain body below the band.
    ===================================================================== */
 :root {
   --grad-labs: linear-gradient(135deg, #ff6b4a 0%, #e8577f 38%, #2f5bea 100%);
-  --grad-loadline: linear-gradient(135deg, #ff6b4a 0%, #a24fbf 28%, #2f5bea 62%, #1f3fb8 100%);
+  --grad-paceline: linear-gradient(135deg, #ff6b4a 0%, #a24fbf 28%, #2f5bea 62%, #1f3fb8 100%);
   --pill: 999px;
 }
 body { position: relative; }
@@ -469,7 +469,7 @@ body { position: relative; }
   color: #ffffff;
   background: var(--grad-labs);
 }
-body.loadline .page-head { background: var(--grad-loadline); }
+body.paceline .page-head { background: var(--grad-paceline); }
 .page-head::before { /* the faint grid, fading out towards the edges */
   content: "";
   position: absolute;

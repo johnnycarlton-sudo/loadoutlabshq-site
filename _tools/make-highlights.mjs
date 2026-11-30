@@ -1,4 +1,4 @@
-// Builds the website's "highlight" images for Loadline and Readyline
+// Builds the website's "highlight" images for Paceline and Readyline
 // (1840 x 900): a headline and a short line of detail on the left, and the
 // important part of a product screenshot on a white card on the right.
 // They match Crossline's website images (made by Crossline's own
@@ -12,19 +12,20 @@
 //
 // The folder starts with "_" so GitHub Pages (Jekyll) does not publish it.
 // Not part of any app. Uses sharp, opentype.js and the Sora / IBM Plex
-// fonts already installed beside Loadline's image script, so nothing new is
+// fonts already installed beside Paceline's image script, so nothing new is
 // installed. Run from anywhere:  node _tools/make-highlights.mjs
 import path from 'node:path';
 import { createRequire } from 'node:module';
 
-const LOADLINE_IMAGES = 'C:/Dev/loadline/docs/marketplace/images';
-const require = createRequire(path.join(LOADLINE_IMAGES, 'make-images.mjs'));
+// The app's repo folder keeps its old name (C:/Dev/loadline); only the product is now Paceline.
+const PACELINE_IMAGES = 'C:/Dev/loadline/docs/marketplace/images';
+const require = createRequire(path.join(PACELINE_IMAGES, 'make-images.mjs'));
 const sharp = require('sharp');
 const opentype = require('opentype.js');
 
 const HERE = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
 const SCREENS = path.join(HERE, '..', 'assets', 'screens');
-const font = (pkg, file) => opentype.loadSync(path.join(LOADLINE_IMAGES, 'node_modules', '@fontsource', pkg, 'files', file));
+const font = (pkg, file) => opentype.loadSync(path.join(PACELINE_IMAGES, 'node_modules', '@fontsource', pkg, 'files', file));
 const SORA_BOLD = font('sora', 'sora-latin-700-normal.woff');
 const PLEX = font('ibm-plex-sans', 'ibm-plex-sans-latin-400-normal.woff');
 
@@ -36,7 +37,7 @@ const CORAL = '#FF6B4A'; // the Loadout Labs line under every headline
 
 // Each product keeps its own colour: a pale page tint and a bottom bar.
 const PRODUCTS = {
-  loadline: { bg: '#F2F5FF', bar: '#2F5BEA', edge: '#DCE3FB', shadow: '#2F5BEA' },
+  paceline: { bg: '#F2F5FF', bar: '#2F5BEA', edge: '#DCE3FB', shadow: '#2F5BEA' },
   readyline: { bg: '#EEFAF5', bar: '#0E9F6E', edge: '#D3EFE3', shadow: '#0E9F6E' },
 };
 
@@ -74,7 +75,7 @@ const textColumn = (headline, detail, width) => {
 /**
  * Builds one image.
  * @param {object} spec
- * @param {string} spec.product - "loadline" or "readyline" (colours)
+ * @param {string} spec.product - "paceline" or "readyline" (colours)
  * @param {string} spec.source - screenshot file in assets/screens
  * @param {number[]} spec.crop - [left, top, width, height] of the part to show
  * @param {number} spec.cardWidth - width of the screenshot card in the image
@@ -109,10 +110,10 @@ const build = async ({ product, source, crop, cardWidth, headline, detail, out }
   console.log('wrote', out, `(screenshot at ${Math.round(scale * 100)}%)`);
 };
 
-/* Loadline ------------------------------------------------------------------ */
+/* Paceline ------------------------------------------------------------------ */
 
 await build({
-  product: 'loadline',
+  product: 'paceline',
   source: 'portfolio.png',
   crop: [40, 220, 1750, 680],
   cardWidth: 1180,
@@ -122,7 +123,7 @@ await build({
 });
 
 await build({
-  product: 'loadline',
+  product: 'paceline',
   source: 'team-timeline.png',
   crop: [40, 95, 1770, 640],
   cardWidth: 1180,
@@ -132,7 +133,7 @@ await build({
 });
 
 await build({
-  product: 'loadline',
+  product: 'paceline',
   source: 'team-view.png',
   crop: [40, 160, 1230, 720],
   cardWidth: 1080,
@@ -142,7 +143,7 @@ await build({
 });
 
 await build({
-  product: 'loadline',
+  product: 'paceline',
   source: 'project-view.png',
   crop: [40, 160, 1790, 680],
   cardWidth: 1180,
