@@ -36,6 +36,11 @@
   .notice { border-radius: 16px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 30px 70px rgba(30, 30, 36, 0.14); display: grid; gap: 6px; justify-items: center; text-align: center; }
   .notice p { color: var(--ink-soft); }
 
+  /* Early screens from the build: two side by side on wide screens, each
+     no wider than its 1:1 capture so the text stays sharp. */
+  .shots.pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+  .shots.pair .shot img, .shots .shot.narrow img { max-width: 800px; }
+  .shots .shot.narrow { max-width: 800px; }
 </style>
 </head>
 <body class="keydate hero-shapes">
@@ -114,7 +119,7 @@
     <div class="wrap">
       <div class="notice" role="note">
         <p class="label">In development</p>
-        <p>Keydate isn't available yet. We'll add screens from the build here as it takes shape; details may change before it launches.</p>
+        <p>Keydate isn't available yet. The screens on this page are from the current build, with example data; details may change before it launches.</p>
       </div>
     </div>
   </section>
@@ -140,6 +145,32 @@
         <li class="gate"><h3>Who decides the date</h3><p>The cross-team blockers that threaten the milestone, and by how many days, so you know which team to talk to first.</p></li>
       </ol>
       <p class="chain-note">Keydate is read-only: it never changes anything in Jira.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="see">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">Early look</p>
+        <h2 id="see">See it in Jira</h2>
+      </div>
+      <div class="shots pair">
+        <figure class="shot">
+          <a class="frame shot-link" href="../assets/screens/keydate-milestones.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/keydate-milestones.png" width="800" height="584" loading="lazy"
+            alt="Keydate's Milestones tab: Partner demo is Late, forecast 31 Mar 2027 against a 5 Mar target, because of one work item; two Jira releases are On track."></a>
+          <figcaption><strong>Every cross-team date, worst first.</strong> Each milestone shows its target, its forecast and the one reason that decides it.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="frame shot-link" href="../assets/screens/keydate-milestone-why.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/keydate-milestone-why.png" width="680" height="520" loading="lazy"
+            alt="A milestone's details: Late with high confidence, expected 18 working days after the target, more than the 5-day buffer, because of one work item in another release; then its blockers."></a>
+          <figcaption><strong>The evidence behind the rating.</strong> How late, how sure, and which work item and date decide it, then the blockers and the work team by team.</figcaption>
+        </figure>
+      </div>
+      <figure class="shot narrow" style="margin-top:40px">
+        <a class="frame shot-link" href="../assets/screens/keydate-timeline.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/keydate-timeline.png" width="800" height="280" loading="lazy"
+          alt="Keydate's Timeline tab: each milestone in its target month, from December 2026 to March 2027, coloured by status."></a>
+        <figcaption><strong>The months ahead at a glance.</strong> Each milestone sits in its target month, coloured by how it's tracking.</figcaption>
+      </figure>
     </div>
   </section>
 
