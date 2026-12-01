@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keydate Security</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How the Keydate app for Jira Cloud keeps your data in Atlassian, read-only, and visible only to people Jira allows.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../glass.css">
+<link rel="stylesheet" href="keydate.css">
+<link rel="icon" type="image/svg+xml" href="../assets/keydate-favicon.svg">
+</head>
+<body class="keydate hero-shapes">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ccff" stop-opacity=".62"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".26"/></linearGradient><linearGradient id="gClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".16"/></linearGradient><linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a1" stop-opacity=".98"/><stop offset="1" stop-color="#ff6b4a" stop-opacity=".82"/></linearGradient><linearGradient id="gCoralSolid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb09d"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="softglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="lift" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3" result="s"/><feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="s" operator="in" result="sc"/><feMerge><feMergeNode in="sc"/><feMergeNode in="SourceGraphic"/></feMerge></filter><path id="labsL" d="M12 8h14a4 4 0 0 1 4 4v90h90a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><symbol id="labsDark" viewBox="0 0 132 132">
+      <use href="#labsL" fill="url(#gCoralSolid)" opacity=".9" filter="url(#softglow)"/>
+      <g filter="url(#lift)" stroke="#ffffff" stroke-opacity=".7" stroke-width="1">
+        <rect x="40" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="80" y="62" width="34" height="34" rx="5" fill="url(#gClear)"/>
+        <rect x="40" y="22" width="34" height="34" rx="5" fill="url(#gClear)"/>
+      </g>
+      <g fill="url(#hi)"><rect x="40" y="62" width="34" height="34" rx="5"/><rect x="80" y="62" width="34" height="34" rx="5"/><rect x="40" y="22" width="34" height="34" rx="5"/></g>
+      <rect x="80" y="22" width="34" height="34" rx="5" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="3" stroke-dasharray="7 6" filter="url(#softglow)"/>
+    </symbol></defs></svg>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Loadout Labs home"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#labsDark"/></svg><span class="wordmark"><b>loadout</b><span class="light">labs</span><sup class="tm">&trade;</sup></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../paceline/index.html">Paceline</a>
+      <a href="../readyline/index.html">Readyline</a>
+      <a href="../crossline/index.html">Crossline</a>
+      <a href="index.html">Keydate</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="support.html">Support</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Keydate</p>
+      <h1>Security and privacy</h1>
+      <p class="lede">Keydate runs entirely on Atlassian's cloud. It only reads from Jira, your plans never leave Atlassian, and each person sees only the work Jira lets them see.</p>
+      <div class="waterline" data-label="Runs on Atlassian"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="where">
+    <div class="wrap">
+      <h2 id="where">Where your data lives</h2>
+      <div class="grid-3">
+        <div><h3>Atlassian-hosted</h3><p>Keydate is built on Atlassian Forge. Its data is in Atlassian-hosted storage, in a separate database for each Jira site, encrypted by the platform.</p></div>
+        <div><h3>No data leaves Atlassian</h3><p>Keydate calls no outside services, uses no AI service and sends nothing to Loadout Labs. It is built to qualify for Atlassian's Runs on Atlassian programme.</p></div>
+        <div><h3>Data residency</h3><p>Keydate's data follows your site's data residency region, because it uses only Atlassian-hosted storage. Keydate isn't available in Atlassian Government Cloud.</p></div>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="access">
+    <div class="wrap">
+      <h2 id="access">Who sees and changes what</h2>
+      <ul class="plain"><li>Keydate works out what each person may see by asking Jira as them, on every request: only projects they can browse, and never a work item hidden by a security level.</li><li>Each view leaves out hidden work <em>before</em> it works out dates and ratings, so hidden work can't show through a date, a count or a chain of blockers. A permanent automated test checks this for every page.</li><li>Creating and changing milestones is limited to Milestone owners, a role a Jira admin fills with people and groups. Jira admins step in only while the role is empty.</li><li>Settings, the Milestone owners role and "Read Jira now" are for Jira admins only, checked on every request.</li></ul>
+    </div>
+  </section>
+  <section aria-labelledby="jira">
+    <div class="wrap">
+      <h2 id="jira">What Keydate does in Jira</h2>
+      <ul class="plain"><li>It only reads. Every permission it asks for is read-only, apart from Atlassian's personal data reporting.</li><li>It never edits, creates or deletes work items, releases or anything else in Jira.</li><li>Keydate makes no AI calls.</li></ul>
+    </div>
+  </section>
+  <section aria-labelledby="scopes">
+    <div class="wrap">
+      <h2 id="scopes">Permissions it asks for</h2>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Scope</th><th scope="col">Used for</th></tr></thead><tbody><tr><td><code>read:jira-work</code></td><td>Releases, work items, their dates, sprints and links, fields and link types, and the viewer's own permissions. Read-only.</td></tr><tr><td><code>read:project:jira</code></td><td>The list of projects and their releases. Read-only.</td></tr><tr><td><code>read:jira-user</code></td><td>Finding groups for the Milestone owners role, and which groups the viewer belongs to. Read-only.</td></tr><tr><td><code>report:personal-data</code></td><td>Atlassian's weekly personal data reporting</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section aria-labelledby="personal">
+    <div class="wrap">
+      <h2 id="personal">Personal data</h2>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Stored</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Atlassian account IDs</td><td>Milestone owners, who created a milestone, and who changed a setting or milestone</td></tr><tr><td>Group IDs and names</td><td>Groups named as Milestone owners</td></tr></tbody></table></div><p>No email addresses, display names, passwords or credentials are stored. Every week Keydate reports its stored accounts to Atlassian, and erases a closed account everywhere it is stored. Work data copied from Jira is replaced each time Keydate reads Jira, and "What moved" entries are deleted after 90 days. When Keydate is uninstalled, Atlassian deletes its data.</p><p>The full details are in the <a href="privacy.html">privacy policy</a> and the <a href="dpa.html">data processing addendum</a>.</p>
+    </div>
+  </section>
+  <section aria-labelledby="report">
+    <div class="wrap">
+      <h2 id="report">Report a security issue</h2>
+      <p>Email <a href="mailto:security@loadoutlabshq.com">security@loadoutlabshq.com</a>. Please include the steps to reproduce the issue, and don't share it publicly until we have fixed it.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Loadout Labs LLC</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="dpa.html">DPA</a>
+      <a href="terms.html">Terms</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="support.html">Support</a>
+      <a href="sla.html">Support SLA</a>
+      <a href="../paceline/index.html">Paceline</a>
+      <a href="../readyline/index.html">Readyline</a>
+      <a href="../crossline/index.html">Crossline</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
