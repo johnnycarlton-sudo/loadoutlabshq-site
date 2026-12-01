@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" width="132" height="132"><defs>
+  <radialGradient id="md-deep" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#4d3c14"/><stop offset=".6" stop-color="#241b08"/><stop offset="1" stop-color="#100c04"/></radialGradient>
+  <linearGradient id="md-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".6"/><stop offset="1" stop-color="#d9a520" stop-opacity=".24"/></linearGradient>
+  <linearGradient id="md-glassL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b440" stop-opacity=".8"/><stop offset="1" stop-color="#c98a0b" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="md-solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c35a" stop-opacity=".85"/><stop offset="1" stop-color="#c98a0b" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="md-coral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3a1" stop-opacity=".98"/><stop offset="1" stop-color="#ff6b4a" stop-opacity=".82"/></linearGradient>
+  <linearGradient id="md-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="md-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="md-lift" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3" result="s"/><feFlood flood-color="#000" flood-opacity=".4"/><feComposite in2="s" operator="in" result="sc"/><feMerge><feMergeNode in="sc"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+  <rect x="98.75" y="2" width="2.5" height="128" rx="1.25" fill="#ffffff" filter="url(#md-glow)"/>
+  <path d="M48 25C66 25 68 58 87.25 63" fill="none" stroke="rgba(255,243,214,.85)" stroke-width="3.2" stroke-linecap="round"/><path d="M48 107C66 107 68 74 87.25 69" fill="none" stroke="rgba(255,243,214,.85)" stroke-width="3.2" stroke-linecap="round"/><path d="M49 66H61.083333333333336M74.16666666666667 66H87.25" fill="none" stroke="#ff8a6f" stroke-width="3.2" stroke-linecap="round"/>
+  <g filter="url(#md-lift)"><rect x="2" y="12" width="46" height="26" rx="6" fill="url(#md-glass)" stroke="#fff3d6" stroke-opacity=".7" stroke-width="1"/></g><rect x="2" y="12" width="46" height="26" rx="6" fill="url(#md-hi)"/><g filter="url(#md-lift)"><rect x="2" y="94" width="46" height="26" rx="6" fill="url(#md-glass)" stroke="#fff3d6" stroke-opacity=".7" stroke-width="1"/></g><rect x="2" y="94" width="46" height="26" rx="6" fill="url(#md-hi)"/>
+  <rect x="2" y="53" width="46" height="26" rx="6" fill="url(#md-coral)" filter="url(#md-glow)"/>
+  <g filter="url(#md-lift)"><rect x="85" y="51" width="30" height="30" rx="4.2" transform="rotate(45 100 66)" fill="url(#md-solid)" stroke="#ffffff" stroke-opacity=".9" stroke-width="2.4"/></g></svg>
