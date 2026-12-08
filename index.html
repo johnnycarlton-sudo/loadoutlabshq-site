@@ -34,6 +34,9 @@
     .splash .art { max-width: 32rem; justify-self: center; }
   }
   /* The product cards: everything centred in each box. */
+  /* Four products: a balanced 2 x 2 grid (auto-fit left Keydate alone on a second row); one column on phones. */
+  .features.product-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 720px) { .features.product-cards { grid-template-columns: 1fr; } }
   .product-cards .feature { justify-items: center; text-align: center; }
   .product-cards .actions { justify-content: center; margin-top: 6px; }
   /* A small screenshot at the top of each card, framed like the product pages' shots. */
