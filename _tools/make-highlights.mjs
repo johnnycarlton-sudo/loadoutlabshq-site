@@ -226,3 +226,13 @@ await build({
   detail: 'Waiting on me lists work items with all their proof in, approvals that went out of date, and anything moved to Done without proof, across every team.',
   out: 'crossline-waiting-on-me.png',
 });
+
+await build({
+  product: 'crossline',
+  source: 'crossline-hero-source.png',
+  crop: [30, 15, 1750, 690],
+  cardWidth: 1180,
+  headline: 'Proof you can count, team by team',
+  detail: 'How many acceptance criteria were proved, waived or still open each month, for every team using Crossline.',
+  out: 'crossline-hero.png',
+});
