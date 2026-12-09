@@ -251,8 +251,8 @@ await build({
 
 await build({
   product: 'keydate',
-  source: 'keydate-what-moved-source.png',
-  crop: [30, 15, 1780, 560],
+  source: 'keydate-what-moved-1300-source.png',
+  crop: [30, 150, 1240, 425],
   headline: "What moved, day by day",
   detail: "Every target and expected date that moved, newest first, with what each change did to the milestone.",
   out: 'keydate-hero.png',
@@ -278,8 +278,8 @@ await build({
 
 await build({
   product: 'keydate',
-  source: 'keydate-timeline-source.png',
-  crop: [30, 15, 1780, 820],
+  source: 'keydate-timeline-1300-source.png',
+  crop: [30, 150, 1240, 680],
   headline: "One date for everyone",
   detail: "Every milestone on one timeline: the gold target, a bar to the forecast, and today, so every team works to the same date.",
   out: 'keydate-timeline.png',
