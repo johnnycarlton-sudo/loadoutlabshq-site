@@ -87,7 +87,7 @@
   <section aria-labelledby="s3-how-crossline-is-built">
     <div class="wrap">
       <h2 id="s3-how-crossline-is-built">3. How Crossline is built, and what that means for this DPA</h2>
-      <p>Crossline is an Atlassian Forge app built to "Run on Atlassian":</p>
+      <p>Crossline is an Atlassian Forge app built to qualify for Atlassian's Runs on Atlassian programme:</p>
       <ul class="plain"><li>All of its code runs on Atlassian's cloud infrastructure, and all of its data is kept in Atlassian-hosted storage (Forge SQL), in a separate database for each Atlassian site.</li><li>Crossline sends no data outside Atlassian. It has no egress: it calls no Loadout Labs server, no AI service and no other service, and it never opens the links people add as evidence.</li><li><strong>Loadout Labs has no access to any site's Crossline data.</strong> We cannot read, export or change it. Our access is limited to deploying new versions of the app and reading the app's operational logs (see Annex 2).</li><li>Crossline writes to the Customer's Jira only a search-only <code>crossline</code> issue property on the work items whose proof it checks. It never changes a work item's fields, description or status, and never deletes anything in Jira.</li></ul>
       <p>Because of this, several obligations below are met by the platform's design or by Atlassian, and the clauses say so.</p>
     </div>
