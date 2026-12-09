@@ -157,17 +157,17 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-backlog.png',
-  crop: [10, 190, 1240, 672],
+  crop: [20, 160, 1000, 660],
   cardWidth: 1100,
   headline: 'A backlog that is ready, or says why not',
-  detail: 'Every feature and story shows whether it is ready or how many gaps it has, and the banner counts what is ready for Sprint Planning.',
+  detail: 'Every feature and story shows whether it is ready, or the gaps and open questions that stop it, before it reaches Sprint Planning.',
   out: 'readyline-backlog-highlight.png',
 });
 
 await build({
   product: 'readyline',
   source: 'readyline-readiness-check.png',
-  crop: [940, 145, 895, 680],
+  crop: [940, 230, 865, 625],
   cardWidth: 1000,
   headline: "Your team's Definition of Ready, checked for you",
   detail: 'Each story is checked against the team\'s own rules. A gap is resolved, or waived by a named person with a reason.',
@@ -187,7 +187,7 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-ready-at-planning.png',
-  crop: [10, 20, 1815, 620],
+  crop: [20, 20, 1500, 555],
   cardWidth: 1180,
   headline: 'Approved, pushed, then measured',
   detail: 'How much work was really ready when each sprint was planned, so the team can see whether readiness is improving.',
