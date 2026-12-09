@@ -568,6 +568,17 @@ body.paceline .page-head { background: var(--grad-paceline); }
 .float .frame { box-shadow: 0 40px 90px rgba(30, 30, 36, 0.24); }
 .shot .frame { border-radius: 14px; }
 
+/* Screenshots get more room than the text on wide screens: up to 1440 px
+   for the image itself (1442 px with the frame's 1 px edges). The images
+   are built at exactly 1440 px by _tools/make-highlights.mjs, so on a wide
+   screen they are shown pixel for pixel instead of being shrunk, which made
+   them look soft. The breakout uses 100vw - 64px so a scrollbar never
+   causes sideways scrolling. */
+.wrap.float { max-width: calc(1442px + 32px); }
+@media (min-width: 1180px) {
+  .shots { margin-inline: calc((100% - min(1442px, 100vw - 64px)) / 2); }
+}
+
 /* A large, quiet statement line; the emphasis is in coral. */
 .statement .wrap { padding-block: 88px 24px; justify-items: center; text-align: center; }
 main section + section.statement .wrap { border-top: 0; }

@@ -1,6 +1,5 @@
-// Builds the home page's "Our products" card images (948 x 464, twice the
-// 474 x 232 size the cards show at, so they stay sharp on high-density
-// screens). Each is a tighter crop of the same plain screenshot the app's
+// Builds the home page's "Our products" card images at exactly the 474 x 232
+// size the cards show at, so the browser shows them pixel for pixel. Each is a tighter crop of the same plain screenshot the app's
 // page uses, on the product's tint, with no headline: the card already
 // names the product and says what it does. Resized once, with a sharp
 // filter, so the browser does not have to shrink a 1840 px image to a
@@ -17,9 +16,9 @@ const sharp = require('sharp');
 const HERE = path.dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
 const SCREENS = path.join(HERE, '..', 'assets', 'screens');
 
-const W = 948;
-const H = 464;
-const PAD = 22; // tint visible around the screenshot card
+const W = 474;
+const H = 232;
+const PAD = 12; // tint visible around the screenshot card
 
 const PRODUCTS = {
   paceline: { bg: '#F2F5FF', bar: '#2F5BEA', edge: '#DCE3FB' },
@@ -33,9 +32,10 @@ const card = async ({ product, source, crop, out }) => {
   const c = PRODUCTS[product];
   const [left, top, width, height] = crop;
   const innerW = W - PAD * 2;
-  const innerH = H - PAD * 2 - 6; // leave room for the bottom bar
+  const innerH = H - PAD * 2 - 3; // leave room for the bottom bar
   // Fit the crop inside the card, keeping its shape.
-  const scale = Math.min(innerW / width, innerH / height);
+  // Never enlarge: a 1:1 capture is the sharpest it can be.
+  const scale = Math.min(1, innerW / width, innerH / height);
   const w = Math.round(width * scale);
   const h = Math.round(height * scale);
   const shot = await sharp(path.join(SCREENS, source))
@@ -45,17 +45,19 @@ const card = async ({ product, source, crop, out }) => {
     .png()
     .toBuffer();
   const x = Math.round((W - w) / 2);
-  const y = Math.round((H - 6 - h) / 2);
+  const y = Math.round((H - 3 - h) / 2);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
     <rect width="${W}" height="${H}" fill="${c.bg}"/>
-    <rect x="0" y="${H - 6}" width="${W}" height="6" fill="${c.bar}"/>
-    <rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}" rx="6" fill="#FFFFFF" stroke="${c.edge}" stroke-width="2"/>
+    <rect x="0" y="${H - 3}" width="${W}" height="3" fill="${c.bar}"/>
+    <rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}" rx="4" fill="#FFFFFF" stroke="${c.edge}" stroke-width="1"/>
   </svg>`;
   await sharp(Buffer.from(svg)).composite([{ input: shot, left: x, top: y }]).png().toFile(path.join(SCREENS, out));
   console.log('wrote', out, `(screenshot at ${Math.round(scale * 100)}%)`);
 };
 
-await card({ product: 'paceline', source: 'portfolio.png', crop: [40, 225, 1310, 630], out: 'paceline-card.png' });
-await card({ product: 'readyline', source: 'readyline-backlog.png', crop: [20, 160, 1300, 640], out: 'readyline-card.png' });
-await card({ product: 'crossline', source: 'crossline-hero-source.png', crop: [30, 60, 1300, 640], out: 'crossline-card.png' });
-await card({ product: 'keydate', source: 'keydate-timeline-source.png', crop: [30, 150, 1560, 680], out: 'keydate-card.png' });
+// Close-up crops: a card is small, so each shows one telling part of the
+// app at about 75% of real size rather than a whole screen too small to read.
+await card({ product: 'paceline', source: 'portfolio.png', crop: [40, 440, 600, 270], out: 'paceline-card.png' });
+await card({ product: 'readyline', source: 'readyline-backlog.png', crop: [20, 440, 600, 270], out: 'readyline-card.png' });
+await card({ product: 'crossline', source: 'crossline-proof-panel-source.png', crop: [20, 44, 640, 288], out: 'crossline-card.png' });
+await card({ product: 'keydate', source: 'keydate-milestones-source.png', crop: [20, 300, 620, 280], out: 'keydate-card.png' });
