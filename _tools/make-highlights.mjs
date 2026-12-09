@@ -39,6 +39,7 @@ const CORAL = '#FF6B4A'; // the Loadout Labs line under every headline
 const PRODUCTS = {
   paceline: { bg: '#F2F5FF', bar: '#2F5BEA', edge: '#DCE3FB', shadow: '#2F5BEA' },
   readyline: { bg: '#EEFAF5', bar: '#0E9F6E', edge: '#D3EFE3', shadow: '#0E9F6E' },
+  crossline: { bg: '#F6F2FF', bar: '#7C3AED', edge: '#E4DAFB', shadow: '#7C3AED' },
 };
 
 /** Text as outline paths, wrapped to a width. */
@@ -192,4 +193,36 @@ await build({
   headline: 'Approved, pushed, then measured',
   detail: 'How much work was really ready when each sprint was planned, so the team can see whether readiness is improving.',
   out: 'readyline-ready-at-planning-highlight.png',
+});
+
+/* Crossline ----------------------------------------------------------------- */
+
+await build({
+  product: 'crossline',
+  source: 'crossline-proof-panel-source.png',
+  crop: [30, 80, 1115, 810],
+  cardWidth: 1000,
+  headline: 'Every acceptance criterion tied to its proof',
+  detail: 'Test reports, linked tests, links someone vouches for and reviewer sign-offs sit beside each criterion, so the approver sees what was proved and by whom.',
+  out: 'crossline-proof-panel.png',
+});
+
+await build({
+  product: 'crossline',
+  source: 'crossline-done-gate-source.png',
+  crop: [30, 195, 1115, 705],
+  cardWidth: 1000,
+  headline: 'Nothing crosses the Done line until it is proved',
+  detail: "Add Crossline's Done gate to a workflow and Jira refuses the move until the team's named Done approver has approved the work item.",
+  out: 'crossline-done-gate.png',
+});
+
+await build({
+  product: 'crossline',
+  source: 'crossline-waiting-on-me-source.png',
+  crop: [30, 20, 1770, 750],
+  cardWidth: 1180,
+  headline: 'A queue for approvers, not just a gate',
+  detail: 'Waiting on me lists work items with all their proof in, approvals that went out of date, and anything moved to Done without proof, across every team.',
+  out: 'crossline-waiting-on-me.png',
 });
