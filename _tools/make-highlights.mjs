@@ -40,6 +40,7 @@ const PRODUCTS = {
   paceline: { bg: '#F2F5FF', bar: '#2F5BEA', edge: '#DCE3FB', shadow: '#2F5BEA' },
   readyline: { bg: '#EEFAF5', bar: '#0E9F6E', edge: '#D3EFE3', shadow: '#0E9F6E' },
   crossline: { bg: '#F6F2FF', bar: '#7C3AED', edge: '#E4DAFB', shadow: '#7C3AED' },
+  keydate: { bg: '#FBF6EA', bar: '#C98A0B', edge: '#F0E3C4', shadow: '#C98A0B' },
 };
 
 /** Text as outline paths, wrapped to a width. */
@@ -235,4 +236,46 @@ await build({
   headline: 'Proof you can count, team by team',
   detail: 'How many acceptance criteria were proved, waived or still open each month, for every team using Crossline.',
   out: 'crossline-hero.png',
+});
+
+/* Keydate ------------------------------------------------------------------- */
+
+await build({
+  product: 'keydate',
+  source: 'keydate-what-moved-source.png',
+  crop: [30,  15,  1780,  560],
+  cardWidth: 1180,
+  headline: "What moved, day by day",
+  detail: "Every target and expected date that moved, newest first, with what each change did to the milestone.",
+  out: 'keydate-hero.png',
+});
+
+await build({
+  product: 'keydate',
+  source: 'keydate-milestones-source.png',
+  crop: [30,  15,  1780,  810],
+  cardWidth: 1180,
+  headline: "A date you can defend",
+  detail: "Every cross-team milestone forecast from the dates already in Jira. Late, At risk and On track come with the items and dates that decide them.",
+  out: 'keydate-milestones.png',
+});
+
+await build({
+  product: 'keydate',
+  source: 'keydate-blocker-source.png',
+  crop: [440,  10,  960,  800],
+  cardWidth: 960,
+  headline: "See the blocker before it bites",
+  detail: "Keydate follows \"Blocks\" links across the work. Each blocker shows how many working days late it is and what it holds up, with progress team by team below.",
+  out: 'keydate-milestone-why.png',
+});
+
+await build({
+  product: 'keydate',
+  source: 'keydate-timeline-source.png',
+  crop: [30,  15,  1780,  820],
+  cardWidth: 1180,
+  headline: "One date for everyone",
+  detail: "Every milestone on one timeline: the gold target, a bar to the forecast, and today, so every team works to the same date.",
+  out: 'keydate-timeline.png',
 });
