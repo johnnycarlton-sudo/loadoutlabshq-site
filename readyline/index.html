@@ -6,7 +6,7 @@
 <title>Readyline for Jira</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Readyline, coming soon from Loadout Labs: turn business conversations into a ready-to-build Jira backlog, checked against your team's own Definition of Ready.">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=20261210">
 <link rel="stylesheet" href="../glass.css?v=20261208">
 <link rel="icon" type="image/svg+xml" href="../assets/readyline-favicon.svg">
 <link rel="stylesheet" href="readyline.css">
@@ -73,6 +73,16 @@
     </nav>
   </div>
 </header>
+<script>
+  /* Phones: tell the page how tall the header really is (it floats over the
+     band, and larger phone text makes it taller), so the band leaves room. */
+  (function () {
+    var header = document.querySelector('.site-header');
+    function measure() { document.documentElement.style.setProperty('--head-h', header.offsetHeight + 'px'); }
+    measure();
+    if (window.ResizeObserver) { new ResizeObserver(measure).observe(header); } else { window.addEventListener('resize', measure); }
+  })();
+</script>
 
 <main>
   <div class="page-head hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 132 132" preserveAspectRatio="xMidYMid meet" focusable="false"><rect x="78" y="16" width="50" height="30" rx="6" fill="rgba(95,211,166,.12)" stroke="rgba(150,240,205,.45)" stroke-width=".4"/><rect x="78" y="86" width="50" height="30" rx="6" fill="rgba(95,211,166,.12)" stroke="rgba(150,240,205,.45)" stroke-width=".4"/><rect x="4" y="51" width="50" height="30" rx="6" fill="rgba(255,107,74,.26)" stroke="rgba(255,138,111,.6)" stroke-width=".5"/><rect x="65.5" y="4" width="1" height="124" rx=".5" fill="rgba(255,255,255,.55)"/></svg></div>

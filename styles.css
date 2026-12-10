@@ -658,11 +658,12 @@ main section + section.statement .wrap { border-top: 0; }
    (narrow screens, or a phone set to larger text) the header grew taller
    than that room and covered the top of every page. Now the menu stays on
    one line that scrolls sideways, so the header is always two rows, and the
-   room left for it is sized in rem so it grows with the phone's text size. */
+   room left for it is the header's real height (measured by a small script
+   in each page, --head-h), with a rem-based estimate if scripts are off. */
 @media (max-width: 640px) {
   :root {
     /* header padding + logo row + gap + menu row, plus breathing space */
-    --head-clear: calc(20px + max(34px, 1.3125rem) + 6px + 1.5rem + 8px + 28px);
+    --head-clear: calc(var(--head-h, calc(20px + max(34px, 1.3125rem) + 6px + 1.5rem + 8px)) + 28px);
   }
   .site-header .wrap { flex-direction: column; align-items: stretch; gap: 6px; padding-block: 10px; }
   .site-header .brand { align-self: flex-start; }

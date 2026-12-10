@@ -6,7 +6,7 @@
 <title>Crossline for Jira</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Crossline, coming soon from Loadout Labs: every acceptance criterion tied to evidence, and a named approver before work counts as Done in Jira.">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=20261210">
 <link rel="stylesheet" href="../glass.css">
 <link rel="icon" type="image/svg+xml" href="../assets/crossline-favicon.svg">
 <link rel="stylesheet" href="crossline.css">
@@ -79,6 +79,16 @@
     </nav>
   </div>
 </header>
+<script>
+  /* Phones: tell the page how tall the header really is (it floats over the
+     band, and larger phone text makes it taller), so the band leaves room. */
+  (function () {
+    var header = document.querySelector('.site-header');
+    function measure() { document.documentElement.style.setProperty('--head-h', header.offsetHeight + 'px'); }
+    measure();
+    if (window.ResizeObserver) { new ResizeObserver(measure).observe(header); } else { window.addEventListener('resize', measure); }
+  })();
+</script>
 
 <main>
   <div class="page-head hero"><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 132 132" preserveAspectRatio="xMidYMid meet" focusable="false"><rect x="10" y="52" width="28" height="28" rx="6" fill="rgba(255,107,74,.26)" stroke="rgba(255,138,111,.6)" stroke-width=".5"/><rect x="62" y="12" width="60" height="92" rx="8" fill="rgba(160,120,255,.12)" stroke="rgba(200,180,255,.45)" stroke-width=".4"/><circle cx="110" cy="102" r="17" fill="rgba(124,58,237,.18)" stroke="rgba(200,180,255,.5)" stroke-width=".5"/><rect x="49.5" y="4" width="1" height="124" rx=".5" fill="rgba(255,255,255,.55)"/></svg></div>

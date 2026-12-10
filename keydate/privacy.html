@@ -6,7 +6,7 @@
 <title>Keydate Privacy Policy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="What personal data the Keydate app for Jira Cloud handles, where it is kept and for how long.">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=20261210">
 <link rel="stylesheet" href="../glass.css">
 <link rel="stylesheet" href="keydate.css">
 <link rel="icon" type="image/svg+xml" href="../assets/keydate-favicon.svg">
@@ -38,6 +38,16 @@
     </nav>
   </div>
 </header>
+<script>
+  /* Phones: tell the page how tall the header really is (it floats over the
+     band, and larger phone text makes it taller), so the band leaves room. */
+  (function () {
+    var header = document.querySelector('.site-header');
+    function measure() { document.documentElement.style.setProperty('--head-h', header.offsetHeight + 'px'); }
+    measure();
+    if (window.ResizeObserver) { new ResizeObserver(measure).observe(header); } else { window.addEventListener('resize', measure); }
+  })();
+</script>
 
 <main>
   <div class="page-head">
