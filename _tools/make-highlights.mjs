@@ -194,7 +194,7 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-review-and-push.png',
-  crop: [10, 180, 1230, 560],
+  crop: [20, 283, 1290, 454],
   headline: 'Only ready work crosses the line',
   detail: "Work that isn't ready stays left of the line. The team's Readiness approvers approve what is ready, then push it to Jira as themselves.",
   out: 'readyline-review-and-push-highlight.png',
