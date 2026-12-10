@@ -235,8 +235,8 @@ main section .wrap { display: grid; gap: 20px; padding-block: 36px; }
 main section + section .wrap { border-top: 1px solid var(--rule); }
 
 /* Grids of equal items */
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 28px; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 28px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 28px; }
 .grid-3 > *, .grid-2 > * { min-width: 0; display: grid; gap: 8px; align-content: start; }
 
 .panel {
@@ -603,7 +603,7 @@ main section + section.statement .wrap { border-top: 0; }
 }
 
 /* Numbered feature cards. */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 20px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 20px; }
 .feature { border-radius: 16px; padding: 28px; background: var(--muted-chip); display: grid; gap: 8px; align-content: start; }
 .feature .n {
   font-family: var(--font-display);
@@ -665,9 +665,12 @@ main section + section.statement .wrap { border-top: 0; }
     /* header padding + logo row + gap + menu row, plus breathing space */
     --head-clear: calc(var(--head-h, calc(20px + max(34px, 1.3125rem) + 6px + 1.5rem + 8px)) + 28px);
   }
-  .site-header .wrap { flex-direction: column; align-items: stretch; gap: 6px; padding-block: 10px; }
+  /* A one-column grid (not a wrapping flex row) so the menu row can never be
+     wider than the screen: minmax(0, 1fr) caps it, and the menu scrolls. */
+  .site-header .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 10px; }
   .site-header .brand { align-self: flex-start; }
   .site-header .site-nav {
+    min-width: 0;
     flex-wrap: nowrap;
     white-space: nowrap;
     overflow-x: auto;
@@ -681,3 +684,9 @@ main section + section.statement .wrap { border-top: 0; }
   .page-head .wrap,
   .page-head.hero .wrap { padding-top: var(--head-clear); }
 }
+
+/* Very large phone text (fixed 2026-12-10): a long word in a heading, or a
+   wide table, must never make the whole page wider than the screen. Long
+   heading words break, and tables scroll inside their own box. */
+main :is(h1, h2, h3) { overflow-wrap: anywhere; }
+.table-scroll { box-sizing: border-box; max-width: 100%; min-width: 0; }
