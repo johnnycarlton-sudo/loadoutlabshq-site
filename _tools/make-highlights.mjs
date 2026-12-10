@@ -41,9 +41,6 @@ const H = 900;
 const OUT_W = 1440;
 const OUT_H = Math.round((H * OUT_W) / W); // 704
 const S = OUT_W / W; // design units -> output pixels
-const MAX_CARD_W = 1180; // design units
-const MAX_CARD_H = 800;
-const MIN_APP_SCALE = 0.7; // warn if the app would show smaller than this
 const INK = '#1E1E24';
 const SOFT = '#55556A';
 const CORAL = '#FF6B4A'; // the Loadout Labs line under every headline
@@ -87,50 +84,70 @@ const textColumn = (headline, detail, width) => {
     <path d="${sub.d}" fill="${SOFT}"/>`;
 };
 
+// Every card on every product page is the same size and shows the app at the
+// same scale (owner 2026-12-10: consistent look and sizing across pages).
+// Each card shows a window of the app VIEW_W x VIEW_H CSS pixels, so text in
+// every screenshot appears the same size. A source captured at a different
+// pixel density says so with `density` (source pixels per CSS pixel). If the
+// source runs out before the window is full, the rest is page-white.
+const VIEW_W = 1240; // CSS px of app shown across the card
+const VIEW_H = 620; // CSS px of app shown down the card
+const APP_SCALE = 0.76; // output px per CSS px (never above a source's density)
+const CARD_PX_W = Math.round(VIEW_W * APP_SCALE); // 942
+const CARD_PX_H = Math.round(VIEW_H * APP_SCALE); // 471
+const CARD_W = CARD_PX_W / S; // design units
+const CARD_H = CARD_PX_H / S;
+
 /**
  * Builds one image.
  * @param {object} spec
- * @param {string} spec.product - "paceline" or "readyline" (colours)
+ * @param {string} spec.product - paceline, readyline, crossline or keydate (colours)
  * @param {string} spec.source - screenshot file in assets/screens
- * @param {number[]} spec.crop - [left, top, width, height] of the part to show
- * @param {number} spec.cardWidth - width of the screenshot card in the image
+ * @param {number[]} spec.view - [left, top] in source pixels of the window shown
+ * @param {number} [spec.density=1] - source pixels per CSS pixel
+ * @param {number} [spec.width] - narrower window (source px) for a panel that
+ *   stands alone; it is centred on page-white at the same scale
  * @param {string} spec.out - file written to assets/screens
  */
-const build = async ({ product, source, crop, headline, detail, out }) => {
+const build = async ({ product, source, view, density = 1, width: narrow, headline, detail, out }) => {
   const colours = PRODUCTS[product];
-  const [left, top, width, height] = crop;
-  // Card size in design units: as wide as allowed, but never so wide that
-  // the screenshot would be enlarged in the output.
-  let cardW = Math.min(MAX_CARD_W, width / S);
-  let cardH = (height * cardW) / width;
-  if (cardH > MAX_CARD_H) {
-    cardW *= MAX_CARD_H / cardH;
-    cardH = MAX_CARD_H;
-  }
-  const x = W - 72 - cardW;
-  const y = (H - cardH) / 2;
-  // Final pixel size and place of the screenshot in the output image.
-  const px = { w: Math.round(cardW * S), h: Math.round(cardH * S), x: Math.round(x * S), y: Math.round(y * S) };
-  const appScale = px.w / width;
-  const shot = await sharp(path.join(SCREENS, source))
+  const file = path.join(SCREENS, source);
+  const meta = await sharp(file).metadata();
+  const [left, top] = view;
+  // The window in source pixels, trimmed to what the source has.
+  const wantW = Math.round(VIEW_W * density);
+  const wantH = Math.round(VIEW_H * density);
+  const width = Math.min(narrow || wantW, meta.width - left);
+  const height = Math.min(wantH, meta.height - top);
+  if (APP_SCALE > density) throw new Error(`${source}: would be enlarged`);
+  const shown = { w: Math.round(width * APP_SCALE / density), h: Math.round(height * APP_SCALE / density) };
+  const part = await sharp(file)
     .extract({ left, top, width, height })
-    .resize(px.w, px.h, { kernel: 'lanczos3' })
+    .resize(shown.w, shown.h, { kernel: 'lanczos3' })
     .sharpen({ sigma: 0.5 })
     .png()
     .toBuffer();
+  // Fill the card: the app part top-left, page-white for any remainder.
+  const shot = await sharp({ create: { width: CARD_PX_W, height: CARD_PX_H, channels: 3, background: '#FFFFFF' } })
+    .composite([{ input: part, left: narrow ? Math.round((CARD_PX_W - shown.w) / 2) : 0, top: 0 }])
+    .png()
+    .toBuffer();
+  const x = W - 72 - CARD_W;
+  const y = (H - CARD_H) / 2;
+  const px = { x: Math.round(x * S), y: Math.round(y * S) };
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_W}" height="${OUT_H}" viewBox="0 0 ${W} ${H}">
     <defs><filter id="s" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="${colours.shadow}" flood-opacity="0.16"/></filter></defs>
     <rect width="${W}" height="${H}" fill="${colours.bg}"/>
     <rect x="0" y="${H - 10}" width="${W}" height="10" fill="${colours.bar}"/>
     ${textColumn(headline, detail, x - 80 - 70)}
-    <rect x="${x - 14}" y="${y - 14}" width="${cardW + 28}" height="${cardH + 28}" rx="18" fill="#FFFFFF" stroke="${colours.edge}" stroke-width="2" filter="url(#s)"/>
+    <rect x="${x - 14}" y="${y - 14}" width="${CARD_W + 28}" height="${CARD_H + 28}" rx="18" fill="#FFFFFF" stroke="${colours.edge}" stroke-width="2" filter="url(#s)"/>
   </svg>`;
   await sharp(Buffer.from(svg))
     .composite([{ input: shot, left: px.x, top: px.y }])
     .png()
     .toFile(path.join(SCREENS, out));
-  const warn = appScale < MIN_APP_SCALE ? '  <-- small, consider a tighter crop' : '';
-  console.log('wrote', out, `${OUT_W}x${OUT_H}, app shown at ${Math.round(appScale * 100)}%${warn}`);
+  const cut = [!narrow && wantW > width && 'right', wantH > height && 'bottom'].filter(Boolean);
+  console.log('wrote', out, cut.length ? `(source ends at ${cut.join(' and ')}, filled white)` : '');
 };
 
 /* Paceline ------------------------------------------------------------------ */
@@ -138,7 +155,7 @@ const build = async ({ product, source, crop, headline, detail, out }) => {
 await build({
   product: 'paceline',
   source: 'portfolio.png',
-  crop: [40, 225, 1310, 675],
+  view: [40, 225],
   headline: 'Rank the portfolio and know why',
   detail: 'Projects ranked by an adjustable priority score, each with its status, expected finish and confidence, and what to watch out for.',
   out: 'portfolio-highlight.png',
@@ -147,7 +164,7 @@ await build({
 await build({
   product: 'paceline',
   source: 'team-timeline.png',
-  crop: [20, 470, 1240, 260],
+  view: [20, 280],
   headline: 'Start dates you can defend',
   detail: "When each team is free, from committed work in Jira and queued work in rank order, with the epic that decides each date.",
   out: 'team-timeline-highlight.png',
@@ -156,7 +173,7 @@ await build({
 await build({
   product: 'paceline',
   source: 'team-view.png',
-  crop: [20, 150, 880, 700],
+  view: [20, 150],
   headline: 'Every team, one clear answer',
   detail: 'When the team is ready for new work, its next free time and what ends it, the specialists it relies on, and free days by month.',
   out: 'team-view-highlight.png',
@@ -165,7 +182,7 @@ await build({
 await build({
   product: 'paceline',
   source: 'project-view.png',
-  crop: [20, 150, 1320, 700],
+  view: [20, 150],
   headline: 'Status with evidence, not opinion',
   detail: 'Every epic in a project with its dates, confidence and status, and the evidence behind each rating.',
   out: 'project-view-highlight.png',
@@ -176,7 +193,7 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-backlog.png',
-  crop: [20, 160, 1000, 660],
+  view: [20, 160],
   headline: 'A backlog that is ready, or says why not',
   detail: 'Every feature and story shows whether it is ready, or the gaps and open questions that stop it, before it reaches Sprint Planning.',
   out: 'readyline-backlog-highlight.png',
@@ -185,7 +202,8 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-readiness-check.png',
-  crop: [940, 230, 865, 625],
+  view: [930, 230],
+  width: 885, // the Definition of Ready panel alone
   headline: "Your team's Definition of Ready, checked for you",
   detail: 'Each story is checked against the team\'s own rules. A gap is resolved, or waived by a named person with a reason.',
   out: 'readyline-readiness-check-highlight.png',
@@ -194,7 +212,8 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-review-and-push.png',
-  crop: [20, 283, 1290, 454],
+  view: [40, 80],
+  density: 1.264, // captured with the page zoomed to a 1240 px layout
   headline: 'Only ready work crosses the line',
   detail: "Work that isn't ready stays left of the line. The team's Readiness approvers approve what is ready, then push it to Jira as themselves.",
   out: 'readyline-review-and-push-highlight.png',
@@ -203,7 +222,7 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-ready-at-planning.png',
-  crop: [20, 20, 1250, 560],
+  view: [20, 20],
   headline: 'Approved, pushed, then measured',
   detail: 'How much work was really ready when each sprint was planned, so the team can see whether readiness is improving.',
   out: 'readyline-ready-at-planning-highlight.png',
@@ -214,7 +233,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-proof-panel-source.png',
-  crop: [30, 80, 1115, 810],
+  view: [30, 80],
   headline: 'Every acceptance criterion tied to its proof',
   detail: 'Test reports, linked tests, links someone vouches for and reviewer sign-offs sit beside each criterion, so the approver sees what was proved and by whom.',
   out: 'crossline-proof-panel.png',
@@ -223,7 +242,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-done-gate-source.png',
-  crop: [30, 195, 1115, 705],
+  view: [30, 195],
   headline: 'Nothing crosses the Done line until it is proved',
   detail: "Add Crossline's Done gate to a workflow and Jira refuses the move until the team's named Done approver has approved the work item.",
   out: 'crossline-done-gate.png',
@@ -232,7 +251,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-waiting-on-me-source.png',
-  crop: [30, 20, 1270, 750],
+  view: [30, 20],
   headline: 'A queue for approvers, not just a gate',
   detail: 'Waiting on me lists work items with all their proof in, approvals that went out of date, and anything moved to Done without proof, across every team.',
   out: 'crossline-waiting-on-me.png',
@@ -241,7 +260,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-hero-source.png',
-  crop: [30, 15, 1000, 690],
+  view: [30, 15],
   headline: 'Proof you can count, team by team',
   detail: 'How many acceptance criteria were proved, waived or still open each month, for every team using Crossline.',
   out: 'crossline-hero.png',
@@ -252,7 +271,7 @@ await build({
 await build({
   product: 'keydate',
   source: 'keydate-what-moved-1300-source.png',
-  crop: [30, 150, 1240, 425],
+  view: [30, 150],
   headline: "What moved, day by day",
   detail: "Every target and expected date that moved, newest first, with what each change did to the milestone.",
   out: 'keydate-hero.png',
@@ -261,7 +280,7 @@ await build({
 await build({
   product: 'keydate',
   source: 'keydate-milestones-source.png',
-  crop: [20, 60, 1260, 780],
+  view: [20, 60],
   headline: "A date you can defend",
   detail: "Every cross-team milestone forecast from the dates already in Jira. Late, At risk and On track come with the items and dates that decide them.",
   out: 'keydate-milestones.png',
@@ -270,7 +289,7 @@ await build({
 await build({
   product: 'keydate',
   source: 'keydate-blocker-source.png',
-  crop: [440, 10, 960, 782],
+  view: [300, 10],
   headline: "See the blocker before it bites",
   detail: "Keydate follows \"Blocks\" links across the work. Each blocker shows how many working days late it is and what it holds up, with progress team by team below.",
   out: 'keydate-milestone-why.png',
@@ -279,7 +298,7 @@ await build({
 await build({
   product: 'keydate',
   source: 'keydate-timeline-1300-source.png',
-  crop: [30, 150, 1240, 680],
+  view: [30, 150],
   headline: "One date for everyone",
   detail: "Every milestone on one timeline: the gold target, a bar to the forecast, and today, so every team works to the same date.",
   out: 'keydate-timeline.png',
