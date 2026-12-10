@@ -30,7 +30,7 @@
   @media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
   /* Narrow screens: one column, the drawing under the words. */
   @media (max-width: 820px) {
-    .page-head.splash .wrap { grid-template-columns: 1fr; padding-block: 104px 112px; }
+    .page-head.splash .wrap { grid-template-columns: 1fr; padding-block: 104px 112px; padding-top: var(--head-clear, 104px); }
     .splash .art { max-width: 32rem; justify-self: center; }
   }
   /* The product cards: everything centred in each box. */
