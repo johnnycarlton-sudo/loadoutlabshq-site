@@ -120,7 +120,11 @@ const build = async ({ product, source, view, density = 1, width: narrow, headli
   const width = Math.min(narrow || wantW, meta.width - left);
   const height = Math.min(wantH, meta.height - top);
   if (APP_SCALE > density) throw new Error(`${source}: would be enlarged`);
-  const shown = { w: Math.round(width * APP_SCALE / density), h: Math.round(height * APP_SCALE / density) };
+  const shown = {
+    // Never a pixel over the card: a fractional density can round up.
+    w: Math.min(CARD_PX_W, Math.round(width * APP_SCALE / density)),
+    h: Math.min(CARD_PX_H, Math.round(height * APP_SCALE / density)),
+  };
   const part = await sharp(file)
     .extract({ left, top, width, height })
     .resize(shown.w, shown.h, { kernel: 'lanczos3' })
@@ -155,7 +159,8 @@ const build = async ({ product, source, view, density = 1, width: narrow, headli
 await build({
   product: 'paceline',
   source: 'portfolio.png',
-  view: [40, 225],
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'Rank the portfolio and know why',
   detail: 'Projects ranked by an adjustable priority score, each with its status, expected finish and confidence, and what to watch out for.',
   out: 'portfolio-highlight.png',
@@ -164,7 +169,8 @@ await build({
 await build({
   product: 'paceline',
   source: 'team-timeline.png',
-  view: [20, 280],
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'Start dates you can defend',
   detail: "When each team is free, from committed work in Jira and queued work in rank order, with the epic that decides each date.",
   out: 'team-timeline-highlight.png',
@@ -173,7 +179,8 @@ await build({
 await build({
   product: 'paceline',
   source: 'team-view.png',
-  view: [20, 150],
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'Every team, one clear answer',
   detail: 'When the team is ready for new work, its next free time and what ends it, the specialists it relies on, and free days by month.',
   out: 'team-view-highlight.png',
@@ -182,7 +189,8 @@ await build({
 await build({
   product: 'paceline',
   source: 'project-view.png',
-  view: [20, 150],
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'Status with evidence, not opinion',
   detail: 'Every epic in a project with its dates, confidence and status, and the evidence behind each rating.',
   out: 'project-view-highlight.png',

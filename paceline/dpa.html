@@ -113,7 +113,7 @@
   <section aria-labelledby="s5-5-confidentiality-and-security">
     <div class="wrap">
       <h2 id="s5-5-confidentiality-and-security">5. Confidentiality and security</h2>
-      <ul class="plain"><li>Anyone at Loadout Labs who works on Paceline is bound by confidentiality.</li><li>We maintain the technical and organisational measures in Annex 2, and Atlassian maintains the platform measures it describes for Forge. We may update the measures if the protection they give is not reduced.</li></ul>
+      <ul class="plain"><li>Anyone at Loadout Labs who works on Paceline is bound by confidentiality.</li><li>We maintain the technical and organizational measures in Annex 2, and Atlassian maintains the platform measures it describes for Forge. We may update the measures if the protection they give is not reduced.</li></ul>
     </div>
   </section>
 
@@ -180,9 +180,9 @@
     </div>
   </section>
 
-  <section aria-labelledby="s15-annex-2-technical-and-organisational-measures">
+  <section aria-labelledby="s15-annex-2-technical-and-organizational-measures">
     <div class="wrap">
-      <h2 id="s15-annex-2-technical-and-organisational-measures">Annex 2: Technical and organisational measures</h2>
+      <h2 id="s15-annex-2-technical-and-organizational-measures">Annex 2: Technical and organizational measures</h2>
       <ul class="plain"><li><strong>Hosting:</strong> Paceline runs on Atlassian Forge and keeps its data in Atlassian-hosted Forge SQL, one isolated database per site, encrypted at rest and in transit by the platform.</li><li><strong>No egress:</strong> Paceline makes no calls outside Atlassian; it is eligible for Atlassian's Runs on Atlassian program.</li><li><strong>No vendor access:</strong> Loadout Labs cannot read, export or change any site's data.</li><li><strong>Access control:</strong> every page function and Rovo action runs as the person using it and shows only work in Jira projects they can browse; admin settings require Jira administrator permission; decision approval is limited to named approvers, with Jira administrators as the fallback.</li><li><strong>Least privilege:</strong> five Atlassian scopes: four read-only, plus <code class="data">report:personal-data</code> for personal data reporting. No write access to Jira.</li><li><strong>Testing:</strong> automated tests, including a permanent test that checks a restricted viewer never sees hidden work, run before every release; dependencies are checked for known vulnerabilities before every release.</li><li><strong>Logging:</strong> operational logs hold counts and run identifiers, never personal data or credentials.</li><li><strong>Personal data lifecycle:</strong> weekly reporting of stored Atlassian accounts, automatic erasure of closed accounts and refresh of changed names.</li><li><strong>Vulnerability handling:</strong> reports to <a href="mailto:security@loadoutlabshq.com">security@loadoutlabshq.com</a>; fixes within the time limits of Atlassian's Security Bug Fix Policy for Marketplace apps.</li></ul>
     </div>
   </section>

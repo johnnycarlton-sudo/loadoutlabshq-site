@@ -57,7 +57,7 @@ const card = async ({ product, source, crop, out }) => {
 
 // Close-up crops: a card is small, so each shows one telling part of the
 // app at about 75% of real size rather than a whole screen too small to read.
-await card({ product: 'paceline', source: 'portfolio.png', crop: [40, 440, 600, 270], out: 'paceline-card.png' });
+await card({ product: 'paceline', source: 'portfolio.png', crop: [40, 165, 600, 270], out: 'paceline-card.png' });
 await card({ product: 'readyline', source: 'readyline-backlog.png', crop: [20, 440, 600, 270], out: 'readyline-card.png' });
 await card({ product: 'crossline', source: 'crossline-proof-panel-source.png', crop: [20, 44, 640, 288], out: 'crossline-card.png' });
 await card({ product: 'keydate', source: 'keydate-milestones-source.png', crop: [20, 300, 620, 280], out: 'keydate-card.png' });
