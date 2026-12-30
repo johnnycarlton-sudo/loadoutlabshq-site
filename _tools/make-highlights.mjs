@@ -201,7 +201,8 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-backlog.png',
-  view: [20, 160],
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'A backlog that is ready, or says why not',
   detail: 'Every feature and story shows whether it is ready, or the gaps and open questions that stop it, before it reaches Sprint Planning.',
   out: 'readyline-backlog-highlight.png',
@@ -220,8 +221,8 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-review-and-push.png',
-  view: [40, 80],
-  density: 1.264, // captured with the page zoomed to a 1240 px layout
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'Only ready work crosses the line',
   detail: "Work that isn't ready stays left of the line. The team's Readiness approvers approve what is ready, then push it to Jira as themselves.",
   out: 'readyline-review-and-push-highlight.png',
@@ -230,7 +231,8 @@ await build({
 await build({
   product: 'readyline',
   source: 'readyline-ready-at-planning.png',
-  view: [20, 20],
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: 'Approved, pushed, then measured',
   detail: 'How much work was really ready when each sprint was planned, so the team can see whether readiness is improving.',
   out: 'readyline-ready-at-planning-highlight.png',
@@ -241,7 +243,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-proof-panel-source.png',
-  view: [30, 80],
+  view: [30, 5],
   headline: 'Every acceptance criterion tied to its proof',
   detail: 'Test reports, linked tests, links someone vouches for and reviewer sign-offs sit beside each criterion, so the approver sees what was proved and by whom.',
   out: 'crossline-proof-panel.png',
@@ -250,7 +252,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-done-gate-source.png',
-  view: [30, 195],
+  view: [30, 275],
   headline: 'Nothing crosses the Done line until it is proved',
   detail: "Add Crossline's Done gate to a workflow and Jira refuses the move until the team's named Done approver has approved the work item.",
   out: 'crossline-done-gate.png',
@@ -268,7 +270,7 @@ await build({
 await build({
   product: 'crossline',
   source: 'crossline-hero-source.png',
-  view: [30, 15],
+  view: [30, 5],
   headline: 'Proof you can count, team by team',
   detail: 'How many acceptance criteria were proved, waived or still open each month, for every team using Crossline.',
   out: 'crossline-hero.png',
@@ -278,8 +280,9 @@ await build({
 
 await build({
   product: 'keydate',
-  source: 'keydate-what-moved-1300-source.png',
-  view: [30, 150],
+  source: 'keydate-what-moved-source.png',
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: "What moved, day by day",
   detail: "Every target and expected date that moved, newest first, with what each change did to the milestone.",
   out: 'keydate-hero.png',
@@ -297,7 +300,7 @@ await build({
 await build({
   product: 'keydate',
   source: 'keydate-blocker-source.png',
-  view: [300, 10],
+  view: [300, 0],
   headline: "See the blocker before it bites",
   detail: "Keydate follows \"Blocks\" links across the work. Each blocker shows how many working days late it is and what it holds up, with progress team by team below.",
   out: 'keydate-milestone-why.png',
@@ -305,8 +308,9 @@ await build({
 
 await build({
   product: 'keydate',
-  source: 'keydate-timeline-1300-source.png',
-  view: [30, 150],
+  source: 'keydate-timeline-source.png',
+  view: [28, 4],
+  density: 1.4375, // captured at 1280 CSS px wide, enlarged to 1840
   headline: "One date for everyone",
   detail: "Every milestone on one timeline: the gold target, a bar to the forecast, and today, so every team works to the same date.",
   out: 'keydate-timeline.png',
