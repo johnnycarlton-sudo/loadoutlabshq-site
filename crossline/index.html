@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crossline for Jira</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Crossline, coming soon from Loadout Labs: every acceptance criterion tied to evidence, and a named approver before work counts as Done in Jira.">
+<meta name="description" content="Crossline from Loadout Labs: every acceptance criterion tied to evidence, and a named approver before work counts as Done in Jira.">
 <link rel="stylesheet" href="../styles.css?v=20261210b">
 <link rel="stylesheet" href="../glass.css">
 <link rel="icon" type="image/svg+xml" href="../assets/crossline-favicon.svg">
@@ -107,12 +107,13 @@
     <div class="wrap">
       <!-- The Crossline mark on a frosted badge (icon option B, "Signed off"). -->
       <div class="badge" aria-hidden="true"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false"><use href="#srDark"/></svg></div>
-      <p class="eyebrow"><span class="wordmark" style="font-size:1rem"><b>cross</b><span class="light">line</span><sup class="tm">&trade;</sup></span> &middot; for Jira Cloud &middot; coming soon</p>
+      <p class="eyebrow"><span class="wordmark" style="font-size:1rem"><b>cross</b><span class="light">line</span><sup class="tm">&trade;</sup></span> &middot; for Jira Cloud</p>
       <h1>Agents finish the work. Crossline proves it's done.</h1>
-      <p class="lede">Crossline will tie every acceptance criterion on a Jira work item to evidence: a test report, a link to a pull request, a reviewer's sign-off. Then a named Done approver says yes before the work item counts as Done.</p>
+      <p class="lede">Crossline ties every acceptance criterion on a Jira work item to evidence: a test report, a link to a pull request, a reviewer's sign-off. Then a named Done approver says yes before the work item counts as Done.</p>
       <div class="actions">
-        <a class="button" href="#how">How it will work</a>
-        <span class="button" aria-disabled="true">Coming soon</span>
+        <!-- MARKETPLACE-LINK: the Crossline listing (app id 2280661398). -->
+        <a class="button" href="https://marketplace.atlassian.com/apps/2280661398">Get it on the Atlassian Marketplace</a>
+        <a class="button glass" href="#see">See it in Jira</a>
       </div>
     </div>
   </div>
@@ -121,15 +122,6 @@
     <a class="frame shot-link" href="../assets/screens/crossline-hero-source.png" aria-label="Open the full-size screenshot"><img src="../assets/screens/crossline-hero.png" width="1440" height="704"
       alt="Proof you can count, team by team: Crossline's project page for team CLT, Proof per month: 11 acceptance criteria proved and 1 waived in December 2026."></a>
   </div>
-
-  <section aria-label="In development">
-    <div class="wrap">
-      <div class="notice" role="note">
-        <p class="label">In development</p>
-        <p>Crossline isn't available yet. The screens on this page are from the current build, with example data; details may change before it launches.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="statement" aria-label="Why Crossline">
     <div class="wrap">
@@ -140,7 +132,7 @@
   <section aria-labelledby="how" id="how">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">How it will work</p>
+        <p class="label">How it works</p>
         <h2>From acceptance criteria to proof of done</h2>
         <p>The same bar for every work item, whether a developer or an AI agent did the work.</p>
       </div>
@@ -158,7 +150,7 @@
   <section aria-labelledby="see">
     <div class="wrap">
       <div class="section-head">
-        <p class="label">Early look</p>
+        <p class="label">Example data from a test site</p>
         <h2 id="see">See it in Jira</h2>
       </div>
       <div class="shots">
@@ -206,7 +198,7 @@
       <div class="features">
         <div class="feature"><h3>No AI of its own</h3><p>Crossline checks evidence with clear rules, so the same work item always gets the same answer.</p></div>
         <div class="feature"><h3>Zero egress</h3><p>Crossline calls no outside services and sends nothing to Loadout Labs. It reads test reports through Jira and never opens the links people add. See <a href="security.html">security</a>.</p></div>
-        <div class="feature"><h3>Runs on Atlassian</h3><p>Built on Atlassian Forge, with its data in Atlassian-hosted storage, and designed to qualify for Atlassian's Runs on Atlassian program.</p></div>
+        <div class="feature"><h3>Runs on Atlassian</h3><p>Built on Atlassian Forge, with its data in Atlassian-hosted storage, and it qualifies for Atlassian's Runs on Atlassian program.</p></div>
       </div>
     </div>
   </section>
@@ -215,6 +207,14 @@
     <div class="wrap">
       <h2 id="family">Ready, ranked, done</h2>
       <p><a href="../readyline/index.html">Readyline</a> checks work is ready before Sprint Planning. <a href="../paceline/index.html">Paceline</a> shows which team can take it and what ranks first. Crossline checks it's really done. Each works on its own; together they share only what's already in Jira.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pricing">
+    <div class="wrap">
+      <h2 id="pricing">Pricing</h2>
+      <!-- MARKETPLACE-LINK: same listing URL as the button at the top of this page. -->
+      <p>About $2 per user per month, with lower per-user rates for larger sites. Free for sites with up to 10 users. Every site can start with a free trial through the <a href="https://marketplace.atlassian.com/apps/2280661398">Atlassian Marketplace</a>, where the full price tiers are listed.</p>
     </div>
   </section>
 </main>
